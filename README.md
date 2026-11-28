@@ -299,7 +299,8 @@ regular UTF-8 text files. Unknown formats/directories, binary content, and
 symlinks are rejected, including unstaged edits to tracked files. Deleted working
 copies are still checked through their indexed content. Without Git metadata,
 source-file checks are explicitly reported as skipped; metadata and skill checks
-still run. File provenance still needs review.
+still run. Skill and role frontmatter may contain only `name` and `description`,
+so the workflow stays model-neutral. File provenance still needs review.
 
 See [the first-version validation record](docs/validation.md) for executed checks
 and the limits of model/host testing.
