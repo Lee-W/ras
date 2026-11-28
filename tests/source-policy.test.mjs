@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cp, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
@@ -129,4 +129,39 @@ test('validation explicitly reports skipped source checks without Git metadata',
   assert.equal(result.status, 0, result.output);
   assert.match(result.output, /Source-file checks skipped: no Git metadata found/);
   assert.doesNotMatch(result.output, /Staged and working-tree source files are valid/);
+});
+
+test('validation limits skill and role frontmatter to name and description', async t => {
+  const root = await createValidatorFixture(t);
+  const skill = path.join(root, 'skills/source-check/SKILL.md');
+  const role = path.join(root, 'roles/fixture.md');
+  const validSkill = await readFile(skill, 'utf8');
+  const validRole = '---\nname: fixture\ndescription: Role frontmatter test fixture\n---\nA role.\n';
+  await mkdir(path.dirname(role));
+  await writeFile(role, validRole);
+  const baseline = validate(root);
+  assert.equal(baseline.status, 0, baseline.output);
+  assert.match(baseline.output, /role frontmatter/);
+
+  await t.test('a role with an extra model key is rejected', async () => {
+    await writeFile(role, validRole.replace('---\nA role', 'model: something\n---\nA role'));
+    const result = validate(root);
+    assert.equal(result.status, 1, result.output);
+    assert.match(result.output, /roles\/fixture\.md: frontmatter may only contain name and description; unexpected key: model/);
+    await writeFile(role, validRole);
+  });
+  await t.test('a skill with an extra model key is rejected', async () => {
+    await writeFile(skill, validSkill.replace('---\nRead', 'model: something\n---\nRead'));
+    const result = validate(root);
+    assert.equal(result.status, 1, result.output);
+    assert.match(result.output, /skills\/source-check\/SKILL\.md: frontmatter may only contain name and description; unexpected key: model/);
+    await writeFile(skill, validSkill);
+  });
+  await t.test('a role without description is rejected', async () => {
+    await writeFile(role, '---\nname: fixture\n---\nA role.\n');
+    const result = validate(root);
+    assert.equal(result.status, 1, result.output);
+    assert.match(result.output, /roles\/fixture\.md: frontmatter is missing a non-empty description/);
+    await writeFile(role, validRole);
+  });
 });

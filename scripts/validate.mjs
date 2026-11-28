@@ -50,6 +50,26 @@ async function checkLinks(file, text, { markdownOnly = false } = {}) {
     assert.ok(existsSync(target) && (await stat(target)).isFile(), `Broken reference in ${path.relative(root, file)}: ${match[1]}`);
   }
 }
+// Skills and roles are shared across models, so frontmatter is limited to these two keys.
+// Anything else (for example a model name) would tie the workflow to one vendor.
+const frontmatterKeys = ['name', 'description'];
+function checkFrontmatter(file, text) {
+  const label = path.relative(root, file);
+  const lines = text.split('\n');
+  assert.equal(lines[0], '---', `${label}: frontmatter must start with a --- line`);
+  const end = lines.indexOf('---', 1);
+  assert.ok(end > 0, `${label}: frontmatter must end with a --- line`);
+  const values = new Map();
+  for (const line of lines.slice(1, end)) {
+    const match = line.match(/^([^\s:#][^:]*):(.*)$/);
+    if (match) values.set(match[1].trim(), match[2].trim());
+  }
+  const extra = [...values.keys()].filter(key => !frontmatterKeys.includes(key));
+  assert.equal(extra.length, 0, `${label}: frontmatter may only contain name and description; unexpected key: ${extra.join(', ')}`);
+  for (const key of frontmatterKeys) {
+    assert.ok(values.get(key), `${label}: frontmatter is missing a non-empty ${key}`);
+  }
+}
 // The root SKILL.md routes to the operation skills; check it with them.
 const skillFiles = [
   ...(existsSync(path.join(root, 'SKILL.md')) ? [path.join(root, 'SKILL.md')] : []),
@@ -57,7 +77,7 @@ const skillFiles = [
 ];
 for (const file of skillFiles) {
   const text = await readFile(file, 'utf8');
-  assert.match(text, /^---\nname: .+\ndescription: .+\n---/);
+  checkFrontmatter(file, text);
   assert.ok(!text.includes('[TODO'), `${file} has unfinished scaffolding`);
   await checkLinks(file, text);
 }
@@ -65,7 +85,9 @@ for (const file of skillFiles) {
 for (const folder of ['roles', 'references'].filter(folder => existsSync(path.join(root, folder)))) {
   for (const name of await readdir(path.join(root, folder))) {
     const file = path.join(root, folder, name);
-    await checkLinks(file, await readFile(file, 'utf8'), { markdownOnly: folder === 'references' });
+    const text = await readFile(file, 'utf8');
+    if (folder === 'roles') checkFrontmatter(file, text);
+    await checkLinks(file, text, { markdownOnly: folder === 'references' });
   }
 }
 if (existsSync(path.join(root, '.git'))) {
@@ -121,4 +143,4 @@ for (const name of documentFiles) {
   const file = path.join(root, name);
   await checkLinks(file, await readFile(file, 'utf8'));
 }
-console.log('Plugin identities, dependency lock, skill frontmatter, and skill, role, and reference links are valid.');
+console.log('Plugin identities, dependency lock, skill and role frontmatter, and skill, role, and reference links are valid.');
