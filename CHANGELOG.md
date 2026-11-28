@@ -1,3 +1,9 @@
+## v0.15.0 (2026-11-28)
+
+### Feat
+
+- check role frontmatter during validate
+
 ## v0.14.0 (2026-11-02)
 
 ### Feat
