@@ -125,7 +125,7 @@ flowchart TD
 確認觀眾與先備知識、演講時間、核心訊息、場合與日期、投影片語言、口說語言及指定範本。
 低風險假設可以明確說明後繼續；只有主題或大綱也足以開始草稿。
 
-目標簡報不唯一時（觸及多個簡報目錄，或需求沒有指定、也沒有正在操作的簡報），
+目標簡報或投稿目錄不唯一時（觸及多個，或需求沒有指定、也沒有正在操作的），
 讀寫之前先問是哪一份，不要猜。
 
 `brief.md` 隨需求更新，`outline.md` 依 [outline 樣板](../templates/outline.md)保存敘事計畫。
@@ -137,6 +137,7 @@ flowchart TD
 `outline` 與 `--plan` 不同：`outline` 是來回討論，使用者確認後才寫入 `outline.md`；`--plan` 則是一次產出大綱後就停止。
 `brainstorm` 在兩者之前：在對話中定下題目、角度與核心訊息，使用者確認後只寫入 `brief.md`。
 `cfp` 依某一場徵稿的表單、從 brief 作答，使用者確認後寫入 `proposals/<slug>.md`；不會替使用者送出表單。
+`brainstorm` 與 `cfp` 也可以在投稿目錄執行，不需要簡報工具組（見[簡報目錄與投稿目錄](#簡報目錄與投稿目錄)）。
 
 ## 撰寫原則
 
@@ -219,6 +220,33 @@ node /path/to/ras/scripts/ras.mjs upgrade ./my-talk --yes    # 實際寫入
 不要放在演講主題所談軟體的儲存庫底下。直接把 `init` 執行到該位置，
 規劃筆記放在專案內的 `planning/` 資料夾。產生的輸出（`dist/`、PDF）不提交。
 提交與推送仍由使用者決定。
+
+### 簡報目錄與投稿目錄
+
+一場演講可以有兩種目錄，而投稿不需要第一種：
+
+```text
+<deck repo>/
+  pitches/<topic>/                   投稿目錄：沒有工具組
+    brief.md                         演講本身；之後再投稿都從這裡改
+    proposals/
+      <conference>-<year>.md         一場徵稿，照表單原樣作答
+  decks/<YYYY-MM>-<topic>/source/    一次上台一個簡報（完整的 RAS 專案）
+    brief.md                         從投稿目錄複製
+    proposals/<conference>-<year>.md 只放錄取的那一份
+    outline.md  slides.md  sources.md ...
+```
+
+- 投稿目錄只放 `brief.md` 與 `proposals/`。`brainstorm` 與 `cfp` 在那裡寫檔，不需要 `init`；
+  `outline` 與 `create` 需要簡報目錄。以題目命名、不帶日期：同一場演講常常跨好幾年投稿。
+  投稿目錄沒有 `.ras/memory.json`，這些操作在那裡只讀目前的 profile。
+- 投稿錄取之後，`init` 一個新的簡報目錄，用投稿目錄的 `brief.md` 換掉範例 brief，
+  只把錄取的那份 proposal 複製進簡報的 `proposals/`，並在 brief 補上場合資訊（活動、日期、場地限制、講話與問答時間）。
+  簡報必須自足，所以用複製、不引用外部檔案。兩份 brief 會刻意分岔：簡報裡的是這一次上台的準則，
+  投稿目錄裡的是下一次投稿的起點；下一次投稿前，先和最近一次簡報的 brief 比對。
+- 沒有徵稿的場次（受邀、內部分享）沒有投稿目錄：直接 `init` 簡報。
+- 同一場演講再講一次：`init` 新的簡報目錄，從上一次簡報複製 `brief.md` 與 `outline.md` 當起點，
+  並在 brief 加一行 `- Derived from: <上一次簡報的目錄>`。不引用其他簡報的檔案。
 
 ## 交付
 

@@ -49,9 +49,11 @@ description: 和使用者一起發想演講的題目、角度與核心訊息，�
 
 ## 沒有 deck 目錄時
 
-發想本身不需要 deck，可以全程在對話中進行。要寫入 `brief.md` 時，先向使用者確認 deck 目錄的目的地。
-使用者同意後，以 `scripts/ras.mjs init <destination>` 建立，再寫入 `brief.md`；
-`init` 同時產生的範例投影片與大綱只是樣板，不是這場演講的內容。使用者不同意，就只在對話中提供 brief 草稿，不寫檔。
+發想本身不需要 deck，可以全程在對話中進行。要寫入 `brief.md` 時，不需要 `init`：
+先向使用者確認投稿目錄的目的地，同意後建立只含 `brief.md`（與之後 `cfp` 用的 `proposals/`）的資料夾，
+定義見[共用工作流程](../../references/workflow.md#talk-directories-and-proposal-directories)。
+要做簡報（`outline`、`create`）時才以 `scripts/ras.mjs init <destination>` 建立 deck；
+`init` 產生的範例 brief、投影片與大綱只是樣板，不是這場演講的內容。使用者不同意，就只在對話中提供 brief 草稿，不寫檔。
 
 ## 純聊天宿主
 

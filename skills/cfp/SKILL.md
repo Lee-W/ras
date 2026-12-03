@@ -12,7 +12,7 @@ description: 依各場研討會自己的徵稿表單，從 brief 起草投稿內
 
 ## 流程
 
-1. CHU² 先讀所選 deck 的 `brief.md`、`outline.md`、
+1. CHU² 先讀所選 deck 或投稿目錄的 `brief.md`，以及有的話 `outline.md`（投稿目錄裡沒有 `outline.md` 是正常的，不必提醒）、
    [專案記憶](../../references/memory.md#reading-and-precedence)與 active profile
    （見[記憶的三層](../../references/memory.md#memory-layers)）。目標 deck 不唯一時，依
    [共用工作流程的規則](../../references/workflow.md#inputs-and-decisions)先問。
@@ -31,7 +31,7 @@ description: 依各場研討會自己的徵稿表單，從 brief 起草投稿內
 
 ## 投稿檔格式
 
-一場徵稿一個檔，放在 deck 的 `proposals/`。檔名 `<slug>.md`，slug 只用小寫英數與連字號，
+一場徵稿一個檔，放在 deck 或投稿目錄的 `proposals/`。檔名 `<slug>.md`，slug 只用小寫英數與連字號，
 格式為 `<研討會簡稱>-<年份>`，同一場有多個議程軌時再加 `-<軌名>`，例如 `example-conf-2027.md`。
 研討會名稱不是英數字時，請使用者決定簡稱。檔案開頭是極小的檔頭，接著每個欄位一段：
 
@@ -76,8 +76,10 @@ description: 依各場研討會自己的徵稿表單，從 brief 起草投稿內
 
 ## 沒有 deck 目錄時
 
-先向使用者確認 deck 目錄的目的地，因為 `proposals/` 要放在那裡。使用者同意後，以
-`scripts/ras.mjs init <destination>` 建立，再寫入投稿檔；`init` 產生的範例 brief 不算這場演講的 brief。
+投稿不需要 deck 的建置工具。沒有 deck 時，先向使用者確認投稿目錄的目的地，
+使用者同意後建立只含 `brief.md` 與 `proposals/` 的資料夾，**不執行 `init`**，再寫入投稿檔。
+投稿目錄的定義見[共用工作流程](../../references/workflow.md#talk-directories-and-proposal-directories)。
+投稿目錄沒有 `.ras/memory.json`，只讀 active profile。
 使用者不同意，就只在對話中提供投稿草稿，不寫檔。
 
 ## 純聊天宿主

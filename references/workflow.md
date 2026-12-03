@@ -116,8 +116,8 @@ occasion/date, slide language, speaking language, and required template.
 Ask only for consequential missing information. State low-risk assumptions and
 continue. A supplied topic or outline is enough to start a draft.
 
-When more than one deck could be the target (several deck directories are in
-reach, or the request names none and no deck is active), ask which one before
+When more than one deck or proposal directory could be the target (several are
+in reach, or the request names none and none is active), ask which one before
 reading or writing it; do not guess.
 
 Keep `brief.md` as the evolving brief and `outline.md` as the narrative plan,
@@ -134,7 +134,9 @@ confirms, while `--plan` produces one outline and stops. `brainstorm` comes
 before both: it settles the topic, angle, and takeaway in conversation and
 writes only `brief.md`, after the user confirms. `cfp` answers one call's own form
 from the brief and writes the confirmed answers to `proposals/<slug>.md`; it
-never submits the form.
+never submits the form. `brainstorm` and `cfp` also run in a proposal directory,
+which needs no deck kit (see
+[talk directories and proposal directories](#talk-directories-and-proposal-directories)).
 
 ## Authoring
 
@@ -263,6 +265,39 @@ whole RAS project inside), not under the repository of the software the talk is
 about. Run `init` straight into that location and keep planning notes in a
 `planning/` folder inside the project. Generated output (`dist/`, PDF) is not
 committed. Committing and pushing remain the user's decision.
+
+### Talk directories and proposal directories
+
+A talk can have two kinds of directory, and a proposal does not need the first:
+
+```text
+<deck repo>/
+  pitches/<topic>/                   proposal directory: no kit
+    brief.md                         the talk itself; later calls start from it
+    proposals/
+      <conference>-<year>.md         one call's form, answered as submitted
+  decks/<YYYY-MM>-<topic>/source/    one deck per appearance (a full RAS project)
+    brief.md                         copied from the proposal directory
+    proposals/<conference>-<year>.md only the accepted proposal
+    outline.md  slides.md  sources.md ...
+```
+
+- A proposal directory holds only `brief.md` and `proposals/`. `brainstorm` and
+  `cfp` write there without `init`; `outline` and `create` need a deck. Name it
+  after the topic, without a date: one talk is often submitted for several years.
+  It has no `.ras/memory.json`, so those operations read only the active profile.
+- Once a proposal is accepted, `init` a new deck, replace the example `brief.md`
+  with the proposal directory's, copy only the accepted proposal into the deck's
+  `proposals/`, and add the occasion details (event, date, venue limits, talk and question lengths) to the brief. The deck must stand on
+  its own, so copy rather than refer to files outside it. The two briefs will
+  drift on purpose: the deck's is the contract for this appearance, the proposal
+  directory's is the starting point for the next call. Before the next call,
+  compare it with the brief of the latest deck.
+- A talk with no call for proposals (an invitation, an internal talk) has no
+  proposal directory: `init` the deck directly.
+- Giving the same talk again: `init` a new deck, copy the previous deck's `brief.md`
+  and `outline.md` as the starting point, and add `- Derived from: <the previous deck's directory>`
+  to the brief. Do not refer to another deck's files.
 
 ## Delivery
 
