@@ -1,3 +1,18 @@
+## v0.17.0 (2026-12-03)
+
+### Feat
+
+- hold the outline to the commitments of the accepted proposal
+- keep outline sections in step when revise changes them
+- plan the outline by section and mark each section in the speaker notes
+- add Angle and an Occasion block to the brief template
+- let brainstorm and cfp write to a proposal directory without a deck kit
+- add the audience review and the authoring rules for slide text
+
+### Fix
+
+- keep the role table, revise and old outlines consistent with proposal directories and section times
+
 ## v0.16.0 (2026-12-03)
 
 ### Feat
