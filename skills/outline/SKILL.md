@@ -29,6 +29,8 @@ description: 與使用者來回討論簡報的 brief 與 outline，確認後才�
 - 確認後寫入 `outline.md`（LAYER 擁有）。只有在 brief 本身有經過確認的變動時，才修改 `brief.md`（CHU² 擁有）。
 - 保留使用者既有的編輯與這次沒有提到的段落。
 - 既有的 `outline.md` 若是舊格式（一頁一筆、沒有節識別），照常讀取，使用者要求才轉成節的格式。
+  遇到 accepted 的 proposal 時，只在第一個頁條目之前加一段 `## Commitments`（它不是頁），其餘不轉換，除非使用者要求。
+  舊格式沒有節 id，所以每條承諾改引用它落在的那一頁：寫該頁條目 `## ` 後的標題，取代節 id；縮小與放棄的寫法不變。
 - `outline.md` 依[共用工作流程的規則](../../references/workflow.md#inputs-and-decisions)以頁面標題指稱投影片。
 - 不碰 `slides.md`、`sources.md`、`theme.css`，也不改 proposal 檔（`proposals/` 由 `cfp` 寫）；只讀 accepted 的那份。
 - 不建置、不匯出、不跑 review，也不渲染簡報。若共用工作流程要求渲染或匯出，本操作不執行。

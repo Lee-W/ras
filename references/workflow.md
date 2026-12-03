@@ -41,7 +41,7 @@ that owner instead of editing the file themselves.
 
 | Role | Owns | Deliverable | Done when |
 | --- | --- | --- | --- |
-| 🎧 CHU² | `brief.md` | The brief | Audience, one-sentence takeaway, and the Occasion block (event, date, venue constraints, talk time, question time) are all stated |
+| 🎧 CHU² | `brief.md` | The brief | Audience, one-sentence takeaway, and, for a brief in a deck, the Occasion block (event, date, venue constraints, talk time, question time) are all stated |
 | 🎤 LAYER | `outline.md`, `sources.md`, `blog/index.md`, `proposals/` | The outline in the [outline template](../templates/outline.md), organised by section, with each section's time budget and page titles; slide text and notes handed to LOCK for `slides.md`; source entries; for `blog`, the article draft; for `cfp`, one proposal file per call | Every slide has one purpose; every claim and image traces to a source entry |
 | 🎹 PAREO | `theme.css` | The `theme.css` change; each slide's layout decision, which LAYER records in `outline.md` until the slides exist and which the slide's `_class` carries afterwards; image entries, which LAYER records in `sources.md` | Layout decisions are written down before rendering, so LOCK and MASKING can compare the render against them |
 | 🎸 LOCK | `slides.md`, build output (`dist/`, `.ras/` build and check files) | Source hash, report paths, and the commands actually run with their outcomes | The deck builds from source with the reported commands |
@@ -81,7 +81,7 @@ theme. The collaboration voice defines plain output and artifact-format boundari
 | brainstorm | CHU² reads the context, lays out distinct angles with the user, and tests each premise → user chooses → CHU² drafts the brief | Confirmed `brief.md`, or the shortlisted angles kept in the conversation; no outline or slides; existing reviews become stale when `brief.md` changes |
 | cfp | CHU² reads the brief and project memory, then gets the call's form → LAYER drafts each field within its limit → CHU² checks the answers against the brief → user confirms | Confirmed `proposals/<slug>.md` and each field's length against its limit; nothing is submitted; existing reviews stay current |
 | outline | CHU² clarifies the brief with the user, reading the accepted proposal if there is one → LAYER drafts, accounting for the proposal's commitments, and iterates the outline, with PAREO's visual suggestions when useful → user confirms | Confirmed `outline.md` (and `brief.md` if changed); no rendered slides; existing reviews become stale |
-| revise | CHU² scopes the feedback → relevant writing/design pass → LOCK updates → MASKING rechecks | Requested changes, `outline.md` and the section markers updated when a section changed, and a review of the latest render |
+| revise | CHU² scopes the feedback → relevant writing/design pass → LOCK updates → MASKING rechecks | Requested changes, `outline.md` and the section markers updated when a section changed, with the later sections' cumulative times and marker times recalculated and any affected Commitments entry updated, and a review of the latest render |
 | review | MASKING leads, consulting LAYER/PAREO criteria as needed | Findings and review status; editable source stays unchanged |
 | export | LOCK builds/checks/exports → MASKING inspects or verifies a matching prior review → CHU² delivers | Artifacts plus actual verification status |
 | blog | LAYER turns the draft from `npm run blog` into an article → CHU² delivers; MASKING does not take part because there is no rendered page | Draft path, conversion warnings, and the image rights still to confirm |
@@ -128,14 +128,17 @@ Keep `brief.md` as the evolving brief and `outline.md` as the narrative plan,
 following the [outline template](../templates/outline.md). The outline is
 organised by section: each section has a short id, a title, and a time budget,
 and lists its pages by title. The first slide of each section starts its speaker
-notes with a section marker, `[m:ss] Section <id>: "<title>" (budget m:ss)`, which is how
-`slides.md` points back to the outline. A slide carries no id of its own. Refer
+notes with a section marker, `[m:ss] Section <id>: "<title>" (budget m:ss)`, where `[m:ss]` is
+the time the section starts; the marker is how `slides.md` points back to the
+outline. A slide carries no id of its own. Refer
 to slides by heading everywhere: in these files, `sources.md`, review findings
 and notes, and replies to the speaker. A page number can accompany the heading
 as a convenience, but it shifts when slides are added or split, and `slides.md`
 line numbers go stale at once, so do not cite them. An outline written before
 sections existed (one entry per slide, no ids) is read as it is; convert it only
-when the user asks. For `--plan`, stop after a
+when the user asks. If an accepted proposal exists, add only the Commitments
+section to it, citing the heading of the page a promise lands on in place of a
+section id, and convert nothing else. For `--plan`, stop after a
 concrete outline in the template's format. For a request to make the slides,
 continue through authoring, rendering, inspection, and fixes without requiring
 another approval for each reversible step. `outline` differs from `--plan`: it
@@ -169,8 +172,8 @@ which needs no deck kit (see
 - Put spoken explanations, pauses, transitions, and optional cuts in speaker
   notes. Put editorial history and verification detail in `sources.md` or
   `review.md`, not in the speaker's live cue sheet. `outline.md` and `brief.md`
-follow the same rule: they state the plan as it stands, and their editing history
-goes to git, `sources.md`, or `review.md`.
+  follow the same rule: they state the plan as it stands, and their editing history
+  goes to git, `sources.md`, or `review.md`.
 - Doubt, opinion markers, and provenance ("this is my view", "from the docs,
   not measured") are spoken. They go in the notes, not on the slide.
 - Preserve a supplied author's voice. Do not invent anecdotes, audience

@@ -40,7 +40,7 @@ RAS 是 **RAISE A SLIDE**，目標是為特定講者、觀眾與場合製作簡�
 
 | 角色 | 擁有的檔案 | 交付物 | 完成判準 |
 | --- | --- | --- | --- |
-| 🎧 CHU² | `brief.md` | brief | 聽眾、一句核心訊息，以及 Occasion 區塊（活動、日期、場地限制、講話時間、問答時間）都已寫明 |
+| 🎧 CHU² | `brief.md` | brief | 聽眾、一句核心訊息，以及（deck 裡的 brief）Occasion 區塊（活動、日期、場地限制、講話時間、問答時間）都已寫明 |
 | 🎤 LAYER | `outline.md`、`sources.md`、`blog/index.md`、`proposals/` | 依 [outline 樣板](../templates/outline.md)寫成的 outline（以節組織，每節有時間預算與頁標題清單）；交給 LOCK 寫進 `slides.md` 的投影片文字與備註；來源條目；`blog` 操作時為文章草稿；`cfp` 操作時為每場徵稿一份投稿檔 | 每頁只有一個目的；每個主張與圖片都能追到來源條目 |
 | 🎹 PAREO | `theme.css` | `theme.css` 的變更；每頁的版面決策，投影片寫出來之前由 LAYER 寫進 `outline.md`，之後由該頁的 `_class` 承載；圖片條目，由 LAYER 寫進 `sources.md` | 版面決策在渲染前就寫下來，LOCK 與 MASKING 可以拿渲染結果對照 |
 | 🎸 LOCK | `slides.md`、建置產物（`dist/`、`.ras/` 的建置與檢查檔） | 來源雜湊、報告路徑，以及實際執行過的指令與結果 | 用回報的指令能從來源建置出這份簡報 |
@@ -99,7 +99,7 @@ flowchart TD
 | `brainstorm` | CHU² 讀既有脈絡，和使用者攤開幾個不同角度並檢驗前提 → 使用者選定 → CHU² 整理 brief | 確認過的 `brief.md`，或留在對話中的候選角度；不寫 outline、不做投影片；`brief.md` 有變動時既有審閱會變成 stale |
 | `cfp` | CHU² 讀 brief 與專案記憶，再取得這場徵稿的表單 → LAYER 依限制逐欄起草 → CHU² 對照 brief 檢查 → 使用者確認 | 確認過的 `proposals/<slug>.md` 與每欄長度對照上限；不送出表單；既有審閱維持有效 |
 | `outline` | CHU² 與使用者釐清 brief，有 accepted 的 proposal 就一併讀取 → LAYER 草擬並迭代 outline、交代 proposal 的承諾，必要時加入 PAREO 的視覺建議 → 使用者確認 | 確認過的 `outline.md`（brief 有變動時含 `brief.md`）；不渲染投影片；既有審閱會變成 stale |
-| `revise` | CHU² 確認回饋範圍 → 相關寫作／設計工作 → LOCK 更新 → MASKING 複查 | 完成指定修改；改到節時 `outline.md` 與節標記也已更新；並檢查最新畫面 |
+| `revise` | CHU² 確認回饋範圍 → 相關寫作／設計工作 → LOCK 更新 → MASKING 複查 | 完成指定修改；改到節時 `outline.md` 與節標記也已更新，後面各節的累計與標記時間一併重算，受影響的 Commitments 條目也已更新；並檢查最新畫面 |
 | `review` | MASKING 主導，按需要參照 LAYER／PAREO 的準則 | 提出問題與審閱狀態，保留可編輯來源原樣 |
 | `export` | LOCK 建置／檢查／匯出 → MASKING 檢視或確認相符的既有審閱 → CHU² 交付 | 產出與實際驗證狀態 |
 | `blog` | LAYER 把 `npm run blog` 產生的草稿改寫成文章 → CHU² 交付；沒有渲染頁，所以 MASKING 不上場 | 草稿路徑、轉換警告與尚待確認的圖片權利 |
@@ -133,11 +133,12 @@ flowchart TD
 `brief.md` 隨需求更新，`outline.md` 依 [outline 樣板](../templates/outline.md)保存敘事計畫。
 outline 以節組織：每節有短識別、標題與時間預算，底下以標題列出各頁。
 每節第一頁的講者備註以節標記開頭，`[m:ss] Section <id>: "<標題>" (budget m:ss)`，
-`slides.md` 就是靠它指回 outline。投影片本身不帶識別。
+其中 `[m:ss]` 是該節開始的時間；`slides.md` 就是靠節標記指回 outline。投影片本身不帶識別。
 所有地方都以標題指稱投影片：這些檔案、`sources.md`、審閱發現與筆記，以及回覆講者時。
 標題旁可以附上頁碼方便參考，但插頁或拆頁就會位移，
 `slides.md` 的行號更會立刻過期，所以不要引用行號。
 節出現之前寫成的 outline（一頁一筆、沒有識別）照原樣讀取，使用者要求時才轉換。
+遇到 accepted 的 proposal 時，只加 Commitments 段，其餘不轉換；舊格式沒有節識別，承諾改引用它落在的那一頁的標題。
 `--plan` 交付符合樣板格式的大綱後停止。
 使用者要求製作投影片時，持續完成撰寫、繪製、檢查與修正，不必為每個可還原步驟重複詢問。
 `outline` 與 `--plan` 不同：`outline` 是來回討論，使用者確認後才寫入 `outline.md`；`--plan` 則是一次產出大綱後就停止。
