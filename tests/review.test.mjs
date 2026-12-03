@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { recordReview, status } from '../scripts/review.mjs';
+import { renderHash, contentHash } from '../scripts/hash.mjs';
 
 async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'ras-review-'));
@@ -95,6 +96,30 @@ test('reviews survive tooling changes but not content changes', async t => {
   assert.equal((await status(root)).visualReview, 'passed', 'tooling edits do not stale a review');
   await writeFile(path.join(root, 'slides.md'), '# Edited\n');
   assert.equal((await status(root)).visualReview, 'stale');
+});
+
+test('proposal drafts under proposals/ leave hashes, reviews, and the machine check current', async t => {
+  const { root, candidate } = await fixture(t);
+  await recordReview(root, candidate('visual'));
+  await recordReview(root, candidate('factual'));
+  const before = await status(root);
+  const hashes = [await renderHash(root), await contentHash(root)];
+  await mkdir(path.join(root, 'proposals'));
+  const proposal = path.join(root, 'proposals/example-conf-2027.md');
+  await writeFile(proposal, '# CFP: Example Conference 2027\n\n- Deadline: 2027-03-31\n- Status: draft\n- Submitted: not yet\n\n## Title\n\nOriginal fixture answer.\n');
+  for (const step of ['created', 'edited']) {
+    const current = await status(root);
+    assert.equal(current.sourceHash, before.sourceHash, `${step}: source hash`);
+    assert.equal(current.contextHash, before.contextHash, `${step}: context hash`);
+    assert.equal(current.machine, 'passed', `${step}: machine check`);
+    assert.equal(current.visualReview, 'passed', `${step}: visual review`);
+    assert.equal(current.factualReview, 'passed', `${step}: factual review`);
+    assert.equal(current.ready, true, `${step}: ready`);
+    assert.deepEqual([await renderHash(root), await contentHash(root)], hashes, `${step}: render and content hashes`);
+    await writeFile(proposal, '# CFP: Example Conference 2027\n\n- Deadline: 2027-03-31\n- Status: submitted\n- Submitted: 2027-03-30\n\n## Title\n\nRevised fixture answer.\n');
+  }
+  await writeFile(path.join(root, 'brief.md'), '# Changed brief\n');
+  assert.equal((await status(root)).visualReview, 'stale', 'a brief edit in the same fixture still stales the review');
 });
 
 test('status accepts a precomputed hash and explains an invalid machine report', async t => {

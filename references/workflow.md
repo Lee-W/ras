@@ -42,7 +42,7 @@ that owner instead of editing the file themselves.
 | Role | Owns | Deliverable | Done when |
 | --- | --- | --- | --- |
 | 🎧 CHU² | `brief.md` | The brief | Audience, one-sentence takeaway, duration, and venue constraints are all stated |
-| 🎤 LAYER | `outline.md`, `sources.md`, `blog/index.md` | The outline in the [outline template](../templates/outline.md), including each slide's `layout:` field; slide text and notes handed to LOCK for `slides.md`; source entries; for `blog`, the article draft | Every slide has one purpose; every claim and image traces to a source entry |
+| 🎤 LAYER | `outline.md`, `sources.md`, `blog/index.md`, `proposals/` | The outline in the [outline template](../templates/outline.md), including each slide's `layout:` field; slide text and notes handed to LOCK for `slides.md`; source entries; for `blog`, the article draft; for `cfp`, one proposal file per call | Every slide has one purpose; every claim and image traces to a source entry |
 | 🎹 PAREO | `theme.css` | The `theme.css` change; the value of each slide's `layout:` field, which LAYER records in `outline.md`; image entries, which LAYER records in `sources.md` | Layout decisions are written down before rendering, so LOCK and MASKING can compare the render against them |
 | 🎸 LOCK | `slides.md`, build output (`dist/`, `.ras/` build and check files) | Source hash, report paths, and the commands actually run with their outcomes | The deck builds from source with the reported commands |
 | 🥁 MASKING | `review.md` (optional human-readable notes), `.ras/reviews.json` (authoritative) | Records written with `review:record` | Every finding has a page heading, impact, and fix; rendered-page inspection, the factual review (`kind: factual`: argument and sources hold up, technical statements are correct, versions and dates are still valid), and the image-rights audit are recorded |
@@ -77,6 +77,7 @@ theme. The collaboration voice defines plain output and artifact-format boundari
 | create | CHU² briefs → LAYER shapes the story → PAREO designs → LOCK builds → MASKING inspects and reviews → CHU² delivers | Current source, rendered artifacts, and review evidence |
 | create --plan | CHU² briefs → LAYER outlines, with PAREO's visual suggestions when useful | Outline, time budget, assumptions, missing sources |
 | brainstorm | CHU² reads the context, lays out distinct angles with the user, and tests each premise → user chooses → CHU² drafts the brief | Confirmed `brief.md`, or the shortlisted angles kept in the conversation; no outline or slides; existing reviews become stale when `brief.md` changes |
+| cfp | CHU² reads the brief and project memory, then gets the call's form → LAYER drafts each field within its limit → CHU² checks the answers against the brief → user confirms | Confirmed `proposals/<slug>.md` and each field's length against its limit; nothing is submitted; existing reviews stay current |
 | outline | CHU² clarifies the brief with the user → LAYER drafts and iterates the outline, with PAREO's visual suggestions when useful → user confirms | Confirmed `outline.md` (and `brief.md` if changed); no rendered slides; existing reviews become stale |
 | revise | CHU² scopes the feedback → relevant writing/design pass → LOCK updates → MASKING rechecks | Requested changes and a review of the latest render |
 | review | MASKING leads, consulting LAYER/PAREO criteria as needed | Findings and review status; editable source stays unchanged |
@@ -129,7 +130,9 @@ another approval for each reversible step. `outline` differs from `--plan`: it
 is a back-and-forth discussion that writes `outline.md` only after the user
 confirms, while `--plan` produces one outline and stops. `brainstorm` comes
 before both: it settles the topic, angle, and takeaway in conversation and
-writes only `brief.md`, after the user confirms.
+writes only `brief.md`, after the user confirms. `cfp` answers one call's own form
+from the brief and writes the confirmed answers to `proposals/<slug>.md`; it
+never submits the form.
 
 ## Authoring
 

@@ -83,6 +83,9 @@ they track every content input. `.ras/build.json` and `.ras/check.json` also
 record a `contentHash` (all content) and a `toolingHash` (the kit). A context change invalidates
 both reviews because audience and venue changes can affect visual suitability.
 It does not invalidate a machine check when rendered inputs are unchanged.
+Other files in the deck, such as the proposals
+`cfp` writes under `proposals/`, are not hash inputs, so editing them leaves
+reviews and the machine check current.
 
 After actually reviewing the current render/content, prepare a JSON record under
 `.ras/` using the hashes obtained **before** the review. Example shape:
