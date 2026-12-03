@@ -96,8 +96,12 @@ Keep the artifacts in the deck.
 
 For `NEEDS_CHANGES`, CHU² assigns each finding to the appropriate responsibility;
 the next pass fixes it and LOCK rebuilds before MASKING checks the new result.
-If the same finding survives two repair attempts, explain the attempted fixes
-and the missing decision or capability instead of repeating an unchanged loop.
+If the same finding survives two repair attempts, do not repeat an unchanged loop.
+First write down the premise both attempts relied on, such as "the problem is on
+this page, not the layout or theme", "the machine check points at the right
+place", or "the finding's criterion applies to this kind of page". Test at least
+one premise, then give the user that result together with the attempted fixes and
+the missing decision or capability.
 For `UNVERIFIED`, finish the available work and name the remaining checks without
 calling the deck final. `READY` requires the review scope and evidence to be clear.
 
