@@ -11,6 +11,7 @@ description: 依內容、節奏或視覺回饋修改既有的 Marp 投影片與�
 目標 deck 不唯一時，依[共用工作流程的規則](../../references/workflow.md#inputs-and-decisions)先問。
 保留不相關的內容、揭露順序、備註與使用者自己的編輯。
 使用共用的修訂流程，並在每個啟用角色進場前先讀它的角色檔。
+動手前與修改時都依[撰寫原則](../../references/workflow.md#authoring)。
 
 修改可編輯的原始檔與主題。當範圍或事實主張改變時，讓 brief 與來源紀錄保持正確。
 新增、變更、裁切或移動圖片，或發佈／使用情境改變時，依[圖片權利與出處標示](../../references/image-rights.md)重新檢查。

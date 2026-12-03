@@ -47,7 +47,7 @@ npm run preview
 ```
 
 Edit `brief.md`, `slides.md`, `sources.md`, and `theme.css`. The initial deck is
-a runnable ten-page example, **Give one idea a stage**. Replace it with your talk.
+a runnable ten-page example, **Plan a talk around one takeaway**. Replace it with your talk.
 The generator copies the build tools and preserves the locked dependency graph in the new
 project. The project remains usable after moving it away from this repository.
 
@@ -64,7 +64,7 @@ builds use local fonts, images, and pre-rendered Mermaid diagrams.
 | `npm run preview` | Local preview at `http://127.0.0.1:4173` |
 | `npm run doctor` | Node/browser/config diagnosis |
 | `npm run status` | Current machine/review states and stale evidence |
-| `npm run review:record -- <review.json>` | Record an actual visual or factual review |
+| `npm run review:record -- <review.json>` | Record an actual visual, factual, or audience review |
 | `npm run memory -- list` | Read the selected project's saved preferences |
 | `npm run blog` | Draft a generic Markdown article in `blog/index.md` from `slides.md`; `--screenshots`, `--out <dir>`, `--force` |
 
@@ -265,8 +265,9 @@ in individual projects.
 
 ## Quality and scope
 
-Machine checks alone leave visual and factual review **pending**. Inspect the
-latest PNGs and sources, then use `review:record` with the hashes captured before
+Machine checks alone leave visual, factual, and audience review **pending**. The
+audience review is a page-by-page read of the whole deck as the audience, by
+someone who did not write it. Inspect the latest PNGs and sources, then use `review:record` with the hashes captured before
 review and actual page coverage/observations. `status` detects stale records when
 source, brief, outline, or sources change. Export includes those states and stays
 available for drafts. Live talk duration remains an estimate until rehearsed.
@@ -315,7 +316,7 @@ and the limits of model/host testing.
 | --- | --- |
 | [Workflow](references/workflow.md) | Roles, operation routes, delivery, and where each rule lives |
 | [Marp authoring](references/marp.md) | Slides, notes, themes, Mermaid, and local assets |
-| [Review and verification](references/review.md) | Machine checks, visual/factual review, and record freshness |
+| [Review and verification](references/review.md) | Machine checks, visual/factual/audience review, and record freshness |
 | [Image rights and credits](references/image-rights.md) | Use basis for supplied images, rightsholder credits, and final-output checks |
 | [Project memory](references/memory.md) | Memory layers, remember, retro, storage scope, and precedence |
 | [Wei profile](profiles/wei.md) | An example speaker profile, with its [style study](profiles/wei-style-study.md) and legacy deck format notes |

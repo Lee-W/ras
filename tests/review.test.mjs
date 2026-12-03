@@ -18,15 +18,25 @@ async function fixture(t) {
   return { root, candidate };
 }
 
-test('review status separates machine checks from recorded visual and factual reviews', async t => {
+test('review status separates machine checks from recorded visual, factual, and audience reviews', async t => {
   const { root, candidate } = await fixture(t);
   assert.equal((await status(root)).visualReview, 'pending');
+  assert.equal((await status(root)).audienceReview, 'pending');
   assert.equal((await status(root)).ready, false);
   const visual = await recordReview(root, candidate('visual'));
   assert.equal(visual.visualReview, 'passed');
   assert.equal(visual.factualReview, 'pending');
   assert.equal(visual.ready, false);
-  assert.equal((await recordReview(root, candidate('factual'))).ready, true);
+  const factual = await recordReview(root, candidate('factual'));
+  assert.equal(factual.factualReview, 'passed');
+  assert.equal(factual.audienceReview, 'pending');
+  assert.equal(factual.ready, false, 'visual and factual passes are not enough without an audience review');
+  const audience = await recordReview(root, candidate('audience'));
+  assert.equal(audience.audienceReview, 'passed');
+  assert.equal(audience.ready, true);
+  assert.equal((await recordReview(root, { ...candidate('audience'), verdict: 'needs_changes', pages: [1] })).ready, false);
+  assert.equal((await status(root)).audienceReview, 'needs_changes');
+  await recordReview(root, candidate('audience'));
   assert.equal((await recordReview(root, { ...candidate('factual'), verdict: 'needs_changes', pages: [2] })).ready, false);
   assert.equal((await status(root)).factualReview, 'needs_changes');
   const cli = JSON.parse(execFileSync(process.execPath, [new URL('../scripts/review.mjs', import.meta.url).pathname, 'status'], { cwd: root, encoding: 'utf8' }));
@@ -36,19 +46,20 @@ test('review status separates machine checks from recorded visual and factual re
 test('brief, outline, and source ledger edits and deletions invalidate review but preserve machine evidence', async t => {
   for (const file of ['brief.md', 'outline.md', 'sources.md']) await t.test(file, async t => {
     const { root, candidate } = await fixture(t);
-    await recordReview(root, candidate('visual'));
-    await recordReview(root, candidate('factual'));
+    for (const kind of ['visual', 'factual', 'audience']) await recordReview(root, candidate(kind));
     await writeFile(path.join(root, file), '# New review context\n');
     let current = await status(root);
     assert.equal(current.machine, 'passed');
     assert.equal(current.visualReview, 'stale');
     assert.equal(current.factualReview, 'stale');
+    assert.equal(current.audienceReview, 'stale');
     await assert.rejects(recordReview(root, candidate('factual')), /changed since review/);
-    for (const kind of ['visual', 'factual']) await recordReview(root, { ...candidate(kind), contextHash: current.contextHash });
+    for (const kind of ['visual', 'factual', 'audience']) await recordReview(root, { ...candidate(kind), contextHash: current.contextHash });
     await rm(path.join(root, file));
     current = await status(root);
     assert.equal(current.factualReview, 'stale');
     assert.equal(current.visualReview, 'stale');
+    assert.equal(current.audienceReview, 'stale');
     assert.equal(current.machine, 'passed');
   });
 });
@@ -56,17 +67,21 @@ test('brief, outline, and source ledger edits and deletions invalidate review bu
 test('slide edits stale all evidence and review records survive rebuild-style check replacement', async t => {
   const { root, candidate } = await fixture(t);
   await recordReview(root, candidate('visual'));
+  await recordReview(root, candidate('audience'));
   const before = await readFile(path.join(root, '.ras/reviews.json'), 'utf8');
   await rm(path.join(root, '.ras/check.json'));
   assert.equal((await status(root)).visualReview, 'passed');
+  assert.equal((await status(root)).audienceReview, 'passed');
   assert.equal((await status(root)).machine, 'pending');
   await writeFile(path.join(root, 'slides.md'), '# Revised story\n');
   await writeFile(path.join(root, '.ras/check.json'), JSON.stringify({ sourceHash: candidate('visual').sourceHash, slides: 2, passed: true }));
   const current = await status(root);
   assert.equal(current.machine, 'stale');
   assert.equal(current.visualReview, 'stale');
+  assert.equal(current.audienceReview, 'stale', 'a render hash change stales the audience review');
   assert.equal(await readFile(path.join(root, '.ras/reviews.json'), 'utf8'), before);
   await assert.rejects(recordReview(root, candidate('visual')), /Source changed/);
+  await assert.rejects(recordReview(root, candidate('audience')), /Source changed/);
 });
 
 test('recording rejects incomplete coverage, missing observations, and malformed state', async t => {
@@ -75,6 +90,7 @@ test('recording rejects incomplete coverage, missing observations, and malformed
     await assert.rejects(recordReview(root, { ...candidate('visual'), pages }));
   }
   await assert.rejects(recordReview(root, { ...candidate('visual'), observations: '' }), /observations/);
+  await assert.rejects(recordReview(root, candidate('content')), /visual, factual, or audience/);
   await writeFile(path.join(root, '.ras/reviews.json'), '{');
   assert.equal((await status(root)).visualReview, 'invalid');
   await assert.rejects(recordReview(root, candidate('visual')), SyntaxError);
@@ -102,6 +118,7 @@ test('proposal drafts under proposals/ leave hashes, reviews, and the machine ch
   const { root, candidate } = await fixture(t);
   await recordReview(root, candidate('visual'));
   await recordReview(root, candidate('factual'));
+  await recordReview(root, candidate('audience'));
   const before = await status(root);
   const hashes = [await renderHash(root), await contentHash(root)];
   await mkdir(path.join(root, 'proposals'));
@@ -114,6 +131,7 @@ test('proposal drafts under proposals/ leave hashes, reviews, and the machine ch
     assert.equal(current.machine, 'passed', `${step}: machine check`);
     assert.equal(current.visualReview, 'passed', `${step}: visual review`);
     assert.equal(current.factualReview, 'passed', `${step}: factual review`);
+    assert.equal(current.audienceReview, 'passed', `${step}: audience review`);
     assert.equal(current.ready, true, `${step}: ready`);
     assert.deepEqual([await renderHash(root), await contentHash(root)], hashes, `${step}: render and content hashes`);
     await writeFile(proposal, '# CFP: Example Conference 2027\n\n- Deadline: 2027-03-31\n- Status: submitted\n- Submitted: 2027-03-30\n\n## Title\n\nRevised fixture answer.\n');

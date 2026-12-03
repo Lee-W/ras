@@ -21,7 +21,7 @@ operation gives. Change a rule in its owner, then check the links.
 
 | Topic | Owner |
 | --- | --- |
-| Operation flow, roles, handoffs, and referring to slides | this file |
+| Operation flow, roles, handoffs, authoring rules, and referring to slides | this file |
 | Review criteria, review records, and source/context hashes | [review and verification](review.md) |
 | Marp source conventions and layout mechanics | [Marp authoring](marp.md) |
 | Image rights, evidence, and credits | [image rights and credits](image-rights.md) |
@@ -45,10 +45,12 @@ that owner instead of editing the file themselves.
 | 🎤 LAYER | `outline.md`, `sources.md`, `blog/index.md`, `proposals/` | The outline in the [outline template](../templates/outline.md), including each slide's `layout:` field; slide text and notes handed to LOCK for `slides.md`; source entries; for `blog`, the article draft; for `cfp`, one proposal file per call | Every slide has one purpose; every claim and image traces to a source entry |
 | 🎹 PAREO | `theme.css` | The `theme.css` change; the value of each slide's `layout:` field, which LAYER records in `outline.md`; image entries, which LAYER records in `sources.md` | Layout decisions are written down before rendering, so LOCK and MASKING can compare the render against them |
 | 🎸 LOCK | `slides.md`, build output (`dist/`, `.ras/` build and check files) | Source hash, report paths, and the commands actually run with their outcomes | The deck builds from source with the reported commands |
-| 🥁 MASKING | `review.md` (optional human-readable notes), `.ras/reviews.json` (authoritative) | Records written with `review:record` | Every finding has a page heading, impact, and fix; rendered-page inspection, the factual review (`kind: factual`: argument and sources hold up, technical statements are correct, versions and dates are still valid), and the image-rights audit are recorded |
+| 🥁 MASKING | `review.md` (optional human-readable notes), `.ras/reviews.json` (authoritative) | Records written with `review:record` | Every finding has a page heading, impact, and fix; rendered-page inspection, the factual review (`kind: factual`: argument and sources hold up, technical statements are correct, versions and dates are still valid), the audience review (`kind: audience`, defined in [review and verification](review.md#audience-review)), and the image-rights audit are recorded |
 
-Rendered-page inspection, the factual review, and the image-rights audit belong
-to MASKING only. LAYER's duty stops at a source entry for every claim.
+Rendered-page inspection, the factual review, the audience review, and the
+image-rights audit belong to MASKING only. Whoever wrote or revised the pages
+under review, MASKING included, cannot perform the audience review; leave it to
+a reader who did not, or report it as pending. LAYER's duty stops at a source entry for every claim.
 PAREO's layout decisions are the criteria MASKING checks the render against.
 
 These are responsibilities, not five mandatory model calls. Follow the host's
@@ -139,17 +141,34 @@ never submits the form.
 - Write a talk with an opening, an argument, and a payoff. Each slide should
   have a clear job; transition slides, deliberate repetition, and silent image
   slides can all be meaningful.
+- Open on a situation the audience can picture, then bring in the tool.
+- Nothing appears before the audience has what it assumes. The first time a
+  term appears, one plain line on the slide says what it is.
+- A new topic starts with why it comes up now.
+- A title says what the page shows.
+- Every visible line carries information. Never put the deck's own bookkeeping
+  on a slide: page or item counts, "N things" framing, teasers, or labels about
+  the deck or about the author's confidence. A section page has a subtitle only
+  if the subtitle says something; otherwise it has none.
 - Preserve staged reveals across separate slides. A page count is not a time
   budget: a five-second statement and a two-minute code explanation differ.
 - Put spoken explanations, pauses, transitions, and optional cuts in speaker
   notes. Put editorial history and verification detail in `sources.md` or
   `review.md`, not in the speaker's live cue sheet.
+- Doubt, opinion markers, and provenance ("this is my view", "from the docs,
+  not measured") are spoken. They go in the notes, not on the slide.
 - Preserve a supplied author's voice. Do not invent anecdotes, audience
   reactions, quotations, performance measurements, or technical claims.
 - For new time-sensitive technical claims, verify primary documentation or
   source code and record the version/date. Distinguish released behaviour,
   proposals, examples, and assumptions. Mark unresolved claims for review.
 - Check every supplied or selected image under [image rights and credits](image-rights.md).
+- When revising, read the whole deck against the active profile and the project
+  memory before changing anything, and check every page against them, not only
+  the pages the request names. Feedback about one page or one deck usually
+  describes a habit that shows up elsewhere.
+- A deck is not done when the checks pass. It is done when the
+  [audience review](review.md#audience-review) passes.
 - Typographic preferences, such as how numbers are written or where a long title
   breaks, follow the active profile; without a profile, follow the ordinary
   conventions of the slide language.
@@ -205,7 +224,7 @@ of the original images: it reuses current `npm run check` previews, otherwise it
 runs `check` first, which rebuilds `dist/` and removes any earlier PDF.
 The result is a draft. LAYER rewrites it into the article and CHU² delivers it;
 MASKING does not take part because there is no rendered page. Conversion is not
-factual or visual review, and image permissions in `sources.md` were obtained for
+factual, visual, or audience review, and image permissions in `sources.md` were obtained for
 the presentation, so confirm them again before publishing the article.
 
 Read `references/marp.md` for the source conventions and `references/review.md`
@@ -229,7 +248,9 @@ dependencies, while dependencies, scripts, and top-level fields you added stay.
 If the deck has extra dependencies, `package-lock.json` is left alone and the
 output asks you to run `npm install`. An old `.ras/` rule in `.gitignore` is
 replaced by `.ras/*` plus re-includes for `reviews.json` and `memory.json`. It never changes slides, briefs, outlines, sources, reviews,
-theme, assets, or other files. Afterwards run `npm ci` (or `npm install` when the output says so) if the package files
+theme, assets, or other files. A review kind added by a newer RAS version starts
+as `pending`, so an upgraded deck is not `ready` until that review is recorded.
+Afterwards run `npm ci` (or `npm install` when the output says so) if the package files
 changed, then `npm run export`.
 
 Use `upgrade` rather than hand-copying kit files from a freshly initialized deck.
@@ -247,7 +268,7 @@ committed. Committing and pushing remain the user's decision.
 
 Inspect the latest rendered pages. Fix faults in the source or theme, rebuild,
 and verify the changed result. If a full final inspection was not possible,
-report that limit explicitly. A machine check is not a visual or factual review.
+report that limit explicitly. A machine check is not a visual, factual, or audience review.
 Use `npm run status` to check freshness of recorded reviews. Follow the review
 contract to record observations; never mark an unperformed review as passed.
 

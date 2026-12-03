@@ -27,6 +27,7 @@ test('export records the actual PDF page count in verification.json', async t =>
   assert.equal(report.pdfPages, report.slides);
   assert.equal(report.pdfPages, pdf.getPageCount());
   assert.equal(report.visualReview, 'pending');
+  assert.equal(report.audienceReview, 'pending');
   const evidence = ['dist/slides.pdf', 'dist/verification.json', '.ras/check.json'];
   const beforePreview = await Promise.all(evidence.map(file => readFile(path.join(deck, file))));
   const server = await preview(deck, 0);
@@ -44,7 +45,9 @@ test('export records the actual PDF page count in verification.json', async t =>
     assert.deepEqual(await readFile(path.join(deck, 'dist', notice)), await readFile(path.join(deck, notice)), 'Export must retain RAS notices byte-for-byte');
   }
   const snapshot = await status(deck);
-  for (const kind of ['visual', 'factual']) await recordReview(deck, {
+  const checked = JSON.parse(await readFile(path.join(deck, '.ras/check.json'), 'utf8'));
+  assert.equal(checked.audienceReview, 'pending', 'check.json carries the audience review state');
+  for (const kind of ['visual', 'factual', 'audience']) await recordReview(deck, {
     kind, sourceHash: snapshot.sourceHash, contextHash: snapshot.contextHash,
     verdict: 'passed', reviewer: 'Export integration fixture', pages: [1, 2],
     observations: 'Synthetic attestation to test persistence through export; not a human review.',
@@ -53,11 +56,14 @@ test('export records the actual PDF page count in verification.json', async t =>
   const reviewed = JSON.parse(await readFile(path.join(deck, 'dist/verification.json'), 'utf8'));
   assert.equal(reviewed.visualReview, 'passed');
   assert.equal(reviewed.factualReview, 'passed');
+  assert.equal(reviewed.audienceReview, 'passed');
+  assert.equal((await status(deck)).ready, true);
   await writeFile(path.join(deck, 'sources.md'), 'Updated evidence requires a fresh review.');
   await exportDeck(deck);
   const stale = JSON.parse(await readFile(path.join(deck, 'dist/verification.json'), 'utf8'));
   assert.equal(stale.visualReview, 'stale');
   assert.equal(stale.factualReview, 'stale');
+  assert.equal(stale.audienceReview, 'stale');
 });
 
 test('export rejects a truncated PDF before publishing verification.json', async t => {

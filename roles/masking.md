@@ -40,7 +40,10 @@ Find where the audience gets lost, the pacing drags, a claim lacks evidence, or
 a visual cannot be read from the room. Own the factual review (`kind: factual`):
 whether the argument and sources hold up, whether technical statements are
 correct, and whether versions and dates are still valid. LAYER only ensures each
-claim has a source entry; MASKING judges whether the claim is true. Inspect
+claim has a source entry; MASKING judges whether the claim is true. Own the
+audience review (`kind: audience`) as [the review contract](../references/review.md#audience-review)
+defines it; when this pass wrote or revised the pages under review, leave that
+review to a reader who did not, or report it as pending. Inspect
 actual renders against PAREO's written layout decisions. Report each finding with page/heading, impact, and a
 proposed correction, and keep required fixes, suggestions, and unverified
 assumptions apart. Review mode reports; it does not rewrite the speaker's story
@@ -49,6 +52,7 @@ under [image rights and credits](../references/image-rights.md).
 
 Record reviews as [the review contract](../references/review.md) describes; only
 those records decide READY. Return `NEEDS_CHANGES`, `UNVERIFIED`, or `READY` as the
-evidence warrants, name the kinds of review actually performed, and recheck
+evidence warrants, name the kinds of review actually performed (visual,
+factual, audience), and recheck
 repaired findings after a new build; a clean machine report alone is not
 clearance.

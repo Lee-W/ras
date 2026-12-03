@@ -6,7 +6,8 @@ import { renderHash } from './hash.mjs';
 import { runMain } from './cli.mjs';
 import { readState, writeState } from './state.mjs';
 
-const kinds = ['visual', 'factual'];
+export const kinds = ['visual', 'factual', 'audience'];
+export const field = kind => `${kind}Review`;
 const digest = /^[a-f0-9]{64}$/;
 
 export async function reviewContextHash(root, sourceHash = undefined) {
@@ -19,7 +20,7 @@ export async function reviewContextHash(root, sourceHash = undefined) {
 }
 
 function validateRecord(record) {
-  assert.ok(record && kinds.includes(record.kind), 'Review kind must be visual or factual');
+  assert.ok(record && kinds.includes(record.kind), 'Review kind must be visual, factual, or audience');
   for (const key of ['sourceHash', 'contextHash']) assert.match(record[key] ?? '', digest, `Review needs ${key}`);
   assert.ok(['passed', 'needs_changes'].includes(record.verdict), 'Review verdict must be passed or needs_changes');
   for (const key of ['reviewer', 'observations']) assert.ok(typeof record[key] === 'string' && record[key].trim(), `Review needs ${key}`);
@@ -32,21 +33,21 @@ function validateRecord(record) {
 export async function reviewState(root, sourceHash = undefined) {
   sourceHash ??= await renderHash(root);
   const contextHash = await reviewContextHash(root, sourceHash);
-  const state = { sourceHash, contextHash, visualReview: 'pending', factualReview: 'pending' };
+  const state = { sourceHash, contextHash, ...Object.fromEntries(kinds.map(kind => [field(kind), 'pending'])) };
   let saved;
   try {
     saved = await readState(root, 'reviews.json');
     if (saved && (saved.schemaVersion !== 1 || !saved.records || typeof saved.records !== 'object' || Array.isArray(saved.records))) throw new Error('Invalid review state');
   } catch (error) {
-    return { ...state, visualReview: 'invalid', factualReview: 'invalid', reviewError: error.message };
+    return { ...state, ...Object.fromEntries(kinds.map(kind => [field(kind), 'invalid'])), reviewError: error.message };
   }
   for (const kind of kinds) {
     const record = saved?.records[kind];
     if (!record) continue;
     try { validateRecord(record); assert.equal(record.kind, kind); }
-    catch (error) { state[`${kind}Review`] = 'invalid'; state[`${kind}ReviewError`] = error.message; continue; }
-    // Context changes invalidate both kinds: audience/venue changes affect visuals too.
-    state[`${kind}Review`] = record.sourceHash !== sourceHash || record.contextHash !== contextHash ? 'stale' : record.verdict;
+    catch (error) { state[field(kind)] = 'invalid'; state[`${field(kind)}Error`] = error.message; continue; }
+    // Context changes invalidate every kind: audience/venue changes affect visuals too.
+    state[field(kind)] = record.sourceHash !== sourceHash || record.contextHash !== contextHash ? 'stale' : record.verdict;
   }
   return state;
 }
@@ -64,7 +65,7 @@ export async function status(root, sourceHash = undefined) {
       if (machine !== 'stale') slides = report.slides;
     }
   } catch (error) { machine = 'invalid'; machineError = error.message; }
-  return { ...state, machine, ...(machineError ? { machineError } : {}), slides, ready: machine === 'passed' && state.visualReview === 'passed' && state.factualReview === 'passed' };
+  return { ...state, machine, ...(machineError ? { machineError } : {}), slides, ready: machine === 'passed' && kinds.every(kind => state[field(kind)] === 'passed') };
 }
 
 export async function recordReview(root, candidate) {

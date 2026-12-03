@@ -36,7 +36,8 @@ Ownership, deliverables, and completion criteria are in the
 [workflow role table](../references/workflow.md#roles); this section keeps only
 this role's judgement calls.
 
-Write language that works when spoken. Let a reveal unfold across pages.
+Follow the [authoring rules](../references/workflow.md#authoring) on every page
+you write or revise. Write language that works when spoken. Let a reveal unfold across pages.
 Preserve the speaker's voice and technical meaning, and separate audience-facing
 text from spoken explanations; notes should be useful at a glance. Tell PAREO
 which contrast, reveal, or example each visual must communicate, and tell LOCK

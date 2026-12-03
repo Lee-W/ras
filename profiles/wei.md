@@ -52,7 +52,10 @@ older decks follow [Legacy deck format](#legacy-deck-format).
   collapse these pages into a summary list or delete them as duplicates.
 - Let the audience encounter the problem before supplying the whole solution.
   Openings often use a misconception, a provocative title, a familiar annoyance,
-  or a question that anticipates the audience's objection.
+  or a question that anticipates the audience's objection. A provocative title
+  must still state what the page shows: the 2026-11-16 feedback (recorded in
+  that Tokyo Python deck's project memory) and the 2026-11-30 feedback below
+  both rejected slogan titles.
 - Keep a concrete problem running through the explanation. A small example can
   establish the mechanism; return to the actual project, pull request, or user
   interface to show why it matters. A failed attempt or a new limitation can
@@ -259,3 +262,26 @@ Stated during the Tokyo Python Airflow intro deck:
   hand; balancing covers its concern about a stranded single word.
 - **Centre sparse pages vertically.** A page with little content must not sit
   at the top with an empty lower half.
+
+## Explicit preferences (2026-11-30)
+
+Stated after reading the PyCon mini Tokyo 2026 Airflow deck, which had passed
+the machine check and the visual and factual reviews. His verdict:
+「非常的爛」. None of his objections were about facts or layout:
+
+- **The opening had no premise.** It showed code and asked a question about a
+  class the audience had never heard of.
+- **Section subtitles carried no information.** "Airflow in 3 pages. / Just
+  enough vocabulary. No more.", "4 needs. 1 page each.", "1 agent, 3 pages."
+  count pages and items instead of saying anything.
+- **A diagram appeared with no reason given.** Nothing said why it came up
+  there, and it was tagged "working view", a label only the author understood.
+- **Pages carried labels about the author.** "speaker's view", "speaker's rule,
+  not Airflow policy", "my reading", "not a measurement" belong in the notes.
+- **Titles were slogans.** A title must say what the page shows.
+
+He had given most of this feedback two weeks earlier on another deck, where it
+stayed a stored preference that nothing checked. He asked for the lesson to go
+into RAS itself; the shared rules are now the Authoring section of
+[the workflow](../references/workflow.md#authoring) and the audience review in
+[review and verification](../references/review.md#audience-review).

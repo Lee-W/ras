@@ -1,7 +1,7 @@
-# Give one idea a stage
+# Plan a talk around one takeaway
 
 - Audience: people preparing a short technical talk
-- Prior knowledge: no presentation tooling experience required
+- Prior knowledge (what the audience already knows, and what they do not): they have sat through technical talks; they have not used Marp or RAS, and no presentation tooling experience is assumed
 - Duration: 5 minutes, to be tested in rehearsal
 - Takeaway: choose what the audience should remember, then build toward it
 - Slide language: English
