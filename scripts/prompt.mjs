@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pluginRoot } from './plugin-root.mjs';
 
-export const operations = ['create', 'outline', 'revise', 'review', 'export', 'blog', 'remember', 'retro'];
+export const operations = ['create', 'brainstorm', 'outline', 'revise', 'review', 'export', 'blog', 'remember', 'retro'];
 
 const roles = names => names.map(role => `roles/${role}.md`);
 const allRoles = roles(['chu2', 'layer', 'pareo', 'lock', 'masking']);
@@ -11,6 +11,7 @@ const authoring = ['references/workflow.md', 'templates/outline.md', 'references
 // carry the whole plugin. The collaboration voice and the skill always come first.
 const operationFiles = {
   create: [...authoring, ...allRoles],
+  brainstorm: ['references/workflow.md', 'references/memory.md', 'templates/brief.md', ...roles(['chu2'])],
   outline: ['references/workflow.md', 'templates/outline.md', ...roles(['chu2', 'layer'])],
   revise: [...authoring.filter(file => file !== 'templates/outline.md'), ...allRoles],
   review: ['references/workflow.md', 'references/review.md', 'references/image-rights.md', ...roles(['masking', 'lock'])],

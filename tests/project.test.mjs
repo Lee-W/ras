@@ -16,7 +16,7 @@ import { prepareFonts } from '../scripts/fonts.mjs';
 
 test('all portable operations carry the shared interaction contract in tool and chat hosts', async () => {
   const voice = await readFile(path.join(pluginRoot, 'references/voice.md'), 'utf8');
-  for (const operation of ['create', 'outline', 'revise', 'review', 'export', 'blog', 'remember', 'retro']) {
+  for (const operation of ['create', 'brainstorm', 'outline', 'revise', 'review', 'export', 'blog', 'remember', 'retro']) {
     for (const chat of [false, true]) {
       const prompt = await makePrompt(operation, '投影片用英文，繼續用臺灣華語討論。', { chat });
       assert.ok(prompt.includes(voice), `${operation} (chat=${chat}) must expand the full interaction contract`);
@@ -32,6 +32,7 @@ test('portable prompts expand the selected workflow without requiring a vendor',
   const allRoles = ['chu2', 'layer', 'pareo', 'lock', 'masking'].map(role);
   const expected = {
     create: ['references/workflow.md', 'templates/outline.md', 'references/marp.md', 'references/review.md', 'references/image-rights.md', 'references/memory.md', ...allRoles],
+    brainstorm: ['references/workflow.md', 'references/memory.md', 'templates/brief.md', role('chu2')],
     outline: ['references/workflow.md', 'templates/outline.md', role('chu2'), role('layer')],
     revise: ['references/workflow.md', 'references/marp.md', 'references/review.md', 'references/image-rights.md', 'references/memory.md', ...allRoles],
     review: ['references/workflow.md', 'references/review.md', 'references/image-rights.md', role('masking'), role('lock')],
@@ -261,6 +262,17 @@ test('outline prompt expands its own skill in tool and chat hosts', async () => 
     const prompt = await makePrompt('outline', '討論 15 分鐘的重試策略大綱', { chat });
     assert.ok(prompt.includes(skill));
     assert.ok(prompt.includes('## Source: skills/outline/SKILL.md'));
+  }
+});
+
+test('brainstorm prompt expands its own skill and memory but nothing for building', async () => {
+  const skill = await readFile(path.join(pluginRoot, 'skills/brainstorm/SKILL.md'), 'utf8');
+  for (const chat of [false, true]) {
+    const prompt = await makePrompt('brainstorm', '想講重試策略，還沒決定角度', { chat });
+    assert.ok(prompt.includes(skill));
+    const sources = [...prompt.matchAll(/^## Source: (.+)$/gm)].map(match => match[1]);
+    for (const file of ['references/memory.md', 'templates/brief.md', 'roles/chu2.md']) assert.ok(sources.includes(file), `brainstorm must expand ${file}`);
+    for (const file of ['references/marp.md', 'references/review.md', 'roles/lock.md', 'roles/masking.md']) assert.ok(!sources.includes(file), `brainstorm must not expand ${file}`);
   }
 });
 

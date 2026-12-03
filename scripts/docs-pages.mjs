@@ -41,7 +41,7 @@ export const pages = [
 export const sharedSources = new Set([
   'SKILL.md', 'profiles/wei.md', 'profiles/wei-style-study.md',
   'LICENSE', 'NOTICE.md',
-  'references/voice.md', 'templates/outline.md',
+  'references/voice.md', 'templates/outline.md', 'templates/brief.md',
   ...['chu2', 'layer', 'pareo', 'lock', 'masking'].map(role => `roles/${role}.md`),
   ...operations.map(skill => `skills/${skill}/SKILL.md`),
 ]);

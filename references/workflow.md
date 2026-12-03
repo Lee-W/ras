@@ -76,6 +76,7 @@ theme. The collaboration voice defines plain output and artifact-format boundari
 | --- | --- | --- |
 | create | CHU² briefs → LAYER shapes the story → PAREO designs → LOCK builds → MASKING inspects and reviews → CHU² delivers | Current source, rendered artifacts, and review evidence |
 | create --plan | CHU² briefs → LAYER outlines, with PAREO's visual suggestions when useful | Outline, time budget, assumptions, missing sources |
+| brainstorm | CHU² reads the context, lays out distinct angles with the user, and tests each premise → user chooses → CHU² drafts the brief | Confirmed `brief.md`, or the shortlisted angles kept in the conversation; no outline or slides; existing reviews become stale when `brief.md` changes |
 | outline | CHU² clarifies the brief with the user → LAYER drafts and iterates the outline, with PAREO's visual suggestions when useful → user confirms | Confirmed `outline.md` (and `brief.md` if changed); no rendered slides; existing reviews become stale |
 | revise | CHU² scopes the feedback → relevant writing/design pass → LOCK updates → MASKING rechecks | Requested changes and a review of the latest render |
 | review | MASKING leads, consulting LAYER/PAREO criteria as needed | Findings and review status; editable source stays unchanged |
@@ -126,7 +127,9 @@ concrete outline in the template's format. For a request to make the slides,
 continue through authoring, rendering, inspection, and fixes without requiring
 another approval for each reversible step. `outline` differs from `--plan`: it
 is a back-and-forth discussion that writes `outline.md` only after the user
-confirms, while `--plan` produces one outline and stops.
+confirms, while `--plan` produces one outline and stops. `brainstorm` comes
+before both: it settles the topic, angle, and takeaway in conversation and
+writes only `brief.md`, after the user confirms.
 
 ## Authoring
 
