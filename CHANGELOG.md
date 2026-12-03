@@ -1,3 +1,9 @@
+## v0.18.0 (2026-12-03)
+
+### Feat
+
+- check the shared premise before stopping after two failed repairs
+
 ## v0.17.0 (2026-12-03)
 
 ### Feat
