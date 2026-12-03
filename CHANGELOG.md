@@ -1,3 +1,10 @@
+## v0.16.0 (2026-12-03)
+
+### Feat
+
+- add the cfp operation for drafting a conference proposal from the brief
+- add the brainstorm operation for settling a talk's topic and angle before the outline
+
 ## v0.15.0 (2026-11-28)
 
 ### Feat
