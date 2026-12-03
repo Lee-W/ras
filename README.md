@@ -14,6 +14,7 @@ the software licence does not grant third-party character or trademark rights.
 ## What it does
 
 - Brainstorm a talk's topic, angle, and takeaway before the outline.
+- Draft a conference proposal (CFP) from the brief, following that call's own form.
 - Create a narrative outline, slide text, and speaker notes from a brief.
 - Revise an existing talk while preserving its voice and reveal sequence.
 - Build HTML, export PDF/notes, and render every page for inspection.
@@ -142,8 +143,8 @@ Load this repository as a local plugin:
 claude --plugin-dir /path/to/ras
 ```
 
-Then use `/ras:create`, `/ras:brainstorm`, `/ras:outline`, `/ras:revise`, `/ras:review`,
-`/ras:export`, `/ras:blog`, `/ras:remember`, or `/ras:retro`.
+Then use `/ras:create`, `/ras:brainstorm`, `/ras:cfp`, `/ras:outline`, `/ras:revise`,
+`/ras:review`, `/ras:export`, `/ras:blog`, `/ras:remember`, or `/ras:retro`.
 Each operation is a shared skill, so no separate command definitions are needed.
 Claude Code [automatically scans the plugin's `skills/` directory](https://code.claude.com/docs/en/plugins-reference#skills);
 the Claude manifest does not need a `skills` field. The `skills` and `interface`
@@ -167,6 +168,7 @@ Use natural language or the model-side routing in the root `SKILL.md`:
 ras:create brief.md
 ras:create Explain retry policies to junior engineers in 15 minutes --plan
 ras:brainstorm I want to talk about retry policies but have not chosen an angle yet
+ras:cfp talks/retries Draft the proposal for this call from the form fields and limits I paste below
 ras:outline talks/retries Discuss the narrative for a 15-minute retry-policy talk before drafting slides
 ras:revise talks/retries/slides.md Shorten the opening to two minutes
 ras:review talks/retries/slides.md
@@ -201,7 +203,7 @@ You can also paste `ras-chat.md` into a local chat interface. Supply the content
 of any brief/source files that the model cannot read. Save its labelled drafts
 into a deck created with `init`, then run `npm run export`. Chat mode explicitly
 returns file contents and commands; it cannot write files, browse sources, inspect
-images, or export on its own. `prompt brainstorm`, `prompt outline`, `prompt revise`, `prompt review`, `prompt export`,
+images, or export on its own. `prompt brainstorm`, `prompt cfp`, `prompt outline`, `prompt revise`, `prompt review`, `prompt export`,
 `prompt remember`, and `prompt retro` expand the matching shared operations;
 `--plan` remains plan-only for creation. Each operation expands only the
 references and roles it uses. Add `--profile <path>` to append a speaker profile
@@ -250,7 +252,7 @@ and delivery, while working roles respond to the preceding pass's concrete findi
 in their own rhythm. For example, 🎤 LAYER can propose keeping the conclusion on
 the slide and moving background into notes; 🎸 LOCK then picks up that decision
 and explains the edit and checks. These are illustrative exchanges, not claims
-that any work has run. All nine operations and portable prompts share the same
+that any work has run. All ten operations and portable prompts share the same
 [interaction rules](references/voice.md).
 
 A speaker profile is your own Markdown file of preferences that hold across your

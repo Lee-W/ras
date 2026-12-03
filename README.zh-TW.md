@@ -13,6 +13,7 @@ RAS 的原創程式碼、文件與範本採 [MIT 授權](LICENSE)。這是非官
 ## 可以做什麼
 
 - 在大綱之前，一起發想演講的題目、角度與核心訊息。
+- 依各場研討會自己的表單，從需求起草投稿（CFP）。
 - 從需求整理敘事大綱、投影片文字與講者備註。
 - 修改既有演講，保留作者語氣與逐步揭露的順序。
 - 建置 HTML、匯出 PDF 與備註，並產生每頁預覽供檢查。
@@ -131,8 +132,8 @@ slide-kit 版本，並把每個工具檔標示為新增、更新、合併或不�
 claude --plugin-dir /path/to/ras
 ```
 
-接著使用 `/ras:create`、`/ras:brainstorm`、`/ras:outline`、`/ras:revise`、`/ras:review`、
-`/ras:export`、`/ras:blog`、`/ras:remember` 或 `/ras:retro`。
+接著使用 `/ras:create`、`/ras:brainstorm`、`/ras:cfp`、`/ras:outline`、`/ras:revise`、
+`/ras:review`、`/ras:export`、`/ras:blog`、`/ras:remember` 或 `/ras:retro`。
 每個操作都是共用 skill，不需要另外維護命令定義。
 Claude Code 會[自動掃描外掛的 `skills/` 目錄](https://code.claude.com/docs/en/plugins-reference#skills)，
 因此 Claude manifest 不需要 `skills` 欄位；本儲存庫的 `skills` 與 `interface` 欄位位於 `.codex-plugin/plugin.json`。
@@ -154,6 +155,7 @@ Claude Code 會[自動掃描外掛的 `skills/` 目錄](https://code.claude.com/
 ras:create brief.md
 ras:create 用 15 分鐘向初階工程師說明重試策略 --plan
 ras:brainstorm 想講重試策略，但還沒決定要從哪個角度切入
+ras:cfp talks/retries 依我貼上的表單欄位與字數限制，起草這場研討會的投稿
 ras:outline talks/retries 先和我討論 15 分鐘重試策略簡報的敘事結構，再開始做投影片
 ras:revise talks/retries/slides.md 把開場縮短到兩分鐘
 ras:review talks/retries/slides.md
@@ -186,7 +188,7 @@ ollama run YOUR_MODEL < ras-chat.md
 將它回傳的具名草稿存入以 `init` 建立的專案，再執行 `npm run export`。
 純聊天模式只會提供檔案內容與待執行指令，無法自行寫檔、瀏覽來源、檢視圖片或匯出。
 
-`prompt brainstorm`、`prompt outline`、`prompt revise`、`prompt review`、`prompt export`、`prompt remember` 與 `prompt retro`
+`prompt brainstorm`、`prompt cfp`、`prompt outline`、`prompt revise`、`prompt review`、`prompt export`、`prompt remember` 與 `prompt retro`
 會展開對應操作；建立簡報時加上 `--plan` 仍只產生計畫。每個操作只展開它用到的參考檔與角色。
 加上 `--profile <path>` 可把 `profiles/wei.md` 之類的講者 profile 附在最後的「Active profile」段落。
 聊天模式的記憶操作只提出條目與儲存步驟，不會宣稱已儲存。
@@ -221,7 +223,7 @@ RAS 不會代選或下載模型，也不會修改 provider 設定。
 例如，🎤 LAYER 提出「結論留在頁面上，背景移到備註」後，
 🎸 LOCK 會接下這個決定並說明要如何修改與檢查。
 這是互動方式的示例；實際回報只依當輪工作，不補演未執行的角色。
-九個操作與可攜式提示詞都使用同一份[互動規則](references/voice.md)，
+十個操作與可攜式提示詞都使用同一份[互動規則](references/voice.md)，
 更多說明見[工作流程](docs/workflow-zh-tw.md)。
 
 ```mermaid

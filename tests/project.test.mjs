@@ -16,7 +16,7 @@ import { prepareFonts } from '../scripts/fonts.mjs';
 
 test('all portable operations carry the shared interaction contract in tool and chat hosts', async () => {
   const voice = await readFile(path.join(pluginRoot, 'references/voice.md'), 'utf8');
-  for (const operation of ['create', 'brainstorm', 'outline', 'revise', 'review', 'export', 'blog', 'remember', 'retro']) {
+  for (const operation of ['create', 'brainstorm', 'cfp', 'outline', 'revise', 'review', 'export', 'blog', 'remember', 'retro']) {
     for (const chat of [false, true]) {
       const prompt = await makePrompt(operation, '投影片用英文，繼續用臺灣華語討論。', { chat });
       assert.ok(prompt.includes(voice), `${operation} (chat=${chat}) must expand the full interaction contract`);
@@ -33,6 +33,7 @@ test('portable prompts expand the selected workflow without requiring a vendor',
   const expected = {
     create: ['references/workflow.md', 'templates/outline.md', 'references/marp.md', 'references/review.md', 'references/image-rights.md', 'references/memory.md', ...allRoles],
     brainstorm: ['references/workflow.md', 'references/memory.md', 'templates/brief.md', role('chu2')],
+    cfp: ['references/workflow.md', 'references/memory.md', role('chu2'), role('layer')],
     outline: ['references/workflow.md', 'templates/outline.md', role('chu2'), role('layer')],
     revise: ['references/workflow.md', 'references/marp.md', 'references/review.md', 'references/image-rights.md', 'references/memory.md', ...allRoles],
     review: ['references/workflow.md', 'references/review.md', 'references/image-rights.md', role('masking'), role('lock')],
@@ -273,6 +274,17 @@ test('brainstorm prompt expands its own skill and memory but nothing for buildin
     const sources = [...prompt.matchAll(/^## Source: (.+)$/gm)].map(match => match[1]);
     for (const file of ['references/memory.md', 'templates/brief.md', 'roles/chu2.md']) assert.ok(sources.includes(file), `brainstorm must expand ${file}`);
     for (const file of ['references/marp.md', 'references/review.md', 'roles/lock.md', 'roles/masking.md']) assert.ok(!sources.includes(file), `brainstorm must not expand ${file}`);
+  }
+});
+
+test('cfp prompt expands its own skill, memory, CHU² and LAYER but nothing for building', async () => {
+  const skill = await readFile(path.join(pluginRoot, 'skills/cfp/SKILL.md'), 'utf8');
+  for (const chat of [false, true]) {
+    const prompt = await makePrompt('cfp', '依我貼上的表單起草投稿', { chat });
+    assert.ok(prompt.includes(skill));
+    const sources = [...prompt.matchAll(/^## Source: (.+)$/gm)].map(match => match[1]);
+    for (const file of ['references/memory.md', 'roles/chu2.md', 'roles/layer.md']) assert.ok(sources.includes(file), `cfp must expand ${file}`);
+    for (const file of ['references/marp.md', 'references/review.md', 'roles/lock.md', 'roles/masking.md', 'roles/pareo.md']) assert.ok(!sources.includes(file), `cfp must not expand ${file}`);
   }
 });
 

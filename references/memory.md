@@ -29,7 +29,7 @@ precedence over all of them; within the layers, the narrower one wins.
 
 ## Reading and precedence
 
-At the beginning of create, revise, review, export, or brainstorm, read the
+At the beginning of create, revise, review, export, brainstorm, or cfp, read the
 selected project's memory when available. Run `npm run memory -- list` in an initialized deck, or
 read `.ras/memory.json` directly when dependency installation is not appropriate.
 Use at most ten relevant entries: match the current audience, task, and subject,

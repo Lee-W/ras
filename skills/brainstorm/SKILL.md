@@ -41,6 +41,7 @@ description: 和使用者一起發想演講的題目、角度與核心訊息，�
 ## 與其他操作的分工
 
 - `brainstorm`：題目、角度或核心訊息還沒定，產物是確認過的 `brief.md`。
+- `cfp`：brief 定了之後，依某一場研討會的表單起草投稿，產物是 `proposals/<slug>.md`。
 - `outline`：brief 已定，來回討論敘事結構，產物是確認過的 `outline.md`。
 - `create`：題目已定，從主題或 brief 一路做到簡報。
 
