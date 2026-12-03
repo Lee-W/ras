@@ -12,11 +12,16 @@ description: 與使用者來回討論簡報的 brief 與 outline，確認後才�
 
 ## 流程
 
-1. CHU² 先讀既有的 `brief.md`、`outline.md` 與素材，再提問。只問會影響結構的缺漏：
+1. CHU² 先讀既有的 `brief.md`、`outline.md`、素材，以及 `proposals/` 裡 `Status: accepted` 的那份（沒有就是沒有），再提問。只問會影響結構的缺漏：
    受眾、時長、核心訊息、投影片語言與口說語言。已經能從現有內容判斷的事，不要重複問。
 2. LAYER 依 [outline 樣板](../../templates/outline.md)提出草稿：以節為單位，每節一段，節底下列出頁標題。
-3. 使用者給回饋，雙方迭代草稿，直到使用者滿意。
-4. **使用者明確確認後才寫檔。**沒有明確確認，就只在對話中呈現草稿。
+3. 有 accepted 的 proposal 時，LAYER 逐條抄錄它對審稿人說過的話（範圍見 [outline 樣板](../../templates/outline.md)的 Commitments 說明），
+   並對應到草稿的節：落在哪一節、縮小成什麼、放棄。縮小與放棄一律請使用者確認，並記下確認日期。
+   proposal 的大綱欄位若有巢狀層級，只有頂層對應到節。沒有 `proposals/`，或沒有任何一份 accepted，Commitments 寫 `none`。
+   proposal 的 `Status` 不是 `draft`、`submitted`、`accepted`、`rejected`、`withdrawn` 其中之一時，當成非 accepted 並回報給使用者；
+   有兩份 accepted（分軌、改期重投）時，以使用者指定的那份為準。
+4. 使用者給回饋，雙方迭代草稿，直到使用者滿意。
+5. **使用者明確確認後才寫檔。**沒有明確確認，就只在對話中呈現草稿。
 
 ## 寫入規則
 
@@ -25,7 +30,7 @@ description: 與使用者來回討論簡報的 brief 與 outline，確認後才�
 - 保留使用者既有的編輯與這次沒有提到的段落。
 - 既有的 `outline.md` 若是舊格式（一頁一筆、沒有節識別），照常讀取，使用者要求才轉成節的格式。
 - `outline.md` 依[共用工作流程的規則](../../references/workflow.md#inputs-and-decisions)以頁面標題指稱投影片。
-- 不碰 `slides.md`、`sources.md`、`theme.css`。
+- 不碰 `slides.md`、`sources.md`、`theme.css`，也不改 proposal 檔（`proposals/` 由 `cfp` 寫）；只讀 accepted 的那份。
 - 不建置、不匯出、不跑 review，也不渲染簡報。若共用工作流程要求渲染或匯出，本操作不執行。
 - 寫入 `outline.md`（或 `brief.md`）會改變 `contextHash`，既有的 review 會因此變成 stale。
   告知使用者之後需要重新 `review`；可以先跑 `npm run status` 確認目前的狀態。

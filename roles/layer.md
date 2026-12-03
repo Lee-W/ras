@@ -45,6 +45,6 @@ what wording and sequence must survive layout changes. When a claim is
 unsupported, narrow it or mark the missing evidence instead of polishing it into
 something that sounds established. In the `blog` operation, rewrite the
 draft from `npm run blog` into an article using the speaker notes, and do not
-add claims the deck does not make. In the `cfp` operation, answer each field of
+add claims the deck does not make. In the `outline` operation, when an accepted proposal exists, account in the outline for each promise it made to reviewers. In the `cfp` operation, answer each field of
 the call's own form from the brief, within its stated limit, and do not add
 credentials, past talks, or results the speaker has not confirmed.

@@ -98,7 +98,7 @@ flowchart TD
 | `create --plan` | CHU² 釐清需求 → LAYER 大綱，必要時加入 PAREO 的視覺建議 | 大綱、時間預算、假設與待補來源 |
 | `brainstorm` | CHU² 讀既有脈絡，和使用者攤開幾個不同角度並檢驗前提 → 使用者選定 → CHU² 整理 brief | 確認過的 `brief.md`，或留在對話中的候選角度；不寫 outline、不做投影片；`brief.md` 有變動時既有審閱會變成 stale |
 | `cfp` | CHU² 讀 brief 與專案記憶，再取得這場徵稿的表單 → LAYER 依限制逐欄起草 → CHU² 對照 brief 檢查 → 使用者確認 | 確認過的 `proposals/<slug>.md` 與每欄長度對照上限；不送出表單；既有審閱維持有效 |
-| `outline` | CHU² 與使用者釐清 brief → LAYER 草擬並迭代 outline，必要時加入 PAREO 的視覺建議 → 使用者確認 | 確認過的 `outline.md`（brief 有變動時含 `brief.md`）；不渲染投影片；既有審閱會變成 stale |
+| `outline` | CHU² 與使用者釐清 brief，有 accepted 的 proposal 就一併讀取 → LAYER 草擬並迭代 outline、交代 proposal 的承諾，必要時加入 PAREO 的視覺建議 → 使用者確認 | 確認過的 `outline.md`（brief 有變動時含 `brief.md`）；不渲染投影片；既有審閱會變成 stale |
 | `revise` | CHU² 確認回饋範圍 → 相關寫作／設計工作 → LOCK 更新 → MASKING 複查 | 完成指定修改；改到節時 `outline.md` 與節標記也已更新；並檢查最新畫面 |
 | `review` | MASKING 主導，按需要參照 LAYER／PAREO 的準則 | 提出問題與審閱狀態，保留可編輯來源原樣 |
 | `export` | LOCK 建置／檢查／匯出 → MASKING 檢視或確認相符的既有審閱 → CHU² 交付 | 產出與實際驗證狀態 |
@@ -143,6 +143,7 @@ outline 以節組織：每節有短識別、標題與時間預算，底下以標
 `outline` 與 `--plan` 不同：`outline` 是來回討論，使用者確認後才寫入 `outline.md`；`--plan` 則是一次產出大綱後就停止。
 `brainstorm` 在兩者之前：在對話中定下題目、角度與核心訊息，使用者確認後只寫入 `brief.md`。
 `cfp` 依某一場徵稿的表單、從 brief 作答，使用者確認後寫入 `proposals/<slug>.md`；不會替使用者送出表單。
+投稿錄取之後，`outline` 讀取那份 proposal，並在 Commitments 段逐條交代承諾（維持、縮小或放棄）；`cfp` 不寫 outline。
 `brainstorm` 與 `cfp` 也可以在投稿目錄執行，不需要簡報工具組（見[簡報目錄與投稿目錄](#簡報目錄與投稿目錄)）。
 
 ## 撰寫原則

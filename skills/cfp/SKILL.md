@@ -25,7 +25,8 @@ description: 依各場研討會自己的徵稿表單，從 brief 起草投稿內
    表單沒寫單位就先問，或同時列出字數與字元數。有 shell 時實際計算；沒有時標明是估計。
 5. CHU² 對照 brief 檢查：核心訊息、聽眾與時長是否一致，評選標準是否都有回應。
    brief 有 Occasion 區塊時，時長對照它的講話時間與問答時間（兩者分開看）；沒有就對照 brief 其他寫到時長的地方。
-   表單與 brief 衝突（例如時長不同）時指出來，由使用者決定；本操作不改 `brief.md`。
+   有 `outline.md` 且不是 `init` 產生的範例（標題仍是樣板的「Plan a talk around one takeaway」就是範例）時，表單有大綱欄位就對照它的節與預算。
+   表單與 brief 或 outline 衝突（例如時長不同）時只回報，由使用者決定；本操作不改 `brief.md` 與 `outline.md`。
 6. 講者經歷、過往演講、所屬單位與成果，只用使用者提供或 profile 寫明的內容；缺了就問，不要編造。
    新的技術主張依[撰寫原則](../../references/workflow.md#authoring)處理，沒有來源的就縮小說法或標成待確認。
 7. **使用者明確確認後才寫檔。**沒有明確確認，就只在對話中呈現草稿。
@@ -71,7 +72,7 @@ description: 依各場研討會自己的徵稿表單，從 brief 起草投稿內
 
 - `brainstorm`：題目、角度或核心訊息還沒定，產物是 `brief.md`。cfp 從它的結果起草。
 - `cfp`：依某一場徵稿的表單作答，產物是 `proposals/<slug>.md`。
-- `outline`：brief 已定，討論投影片的敘事結構。
+- `outline`：brief 已定，討論投影片的敘事結構。錄取之後由 `outline` 讀 accepted 的 proposal，把承諾對應到節；`cfp` 不寫 outline。
 
 使用者說「這場研討會的徵稿要截止了，幫我寫投稿」時用 `cfp`；題目都還沒想好時先用 `brainstorm`。
 
