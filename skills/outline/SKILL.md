@@ -14,7 +14,7 @@ description: 與使用者來回討論簡報的 brief 與 outline，確認後才�
 
 1. CHU² 先讀既有的 `brief.md`、`outline.md` 與素材，再提問。只問會影響結構的缺漏：
    受眾、時長、核心訊息、投影片語言與口說語言。已經能從現有內容判斷的事，不要重複問。
-2. LAYER 依 [outline 樣板](../../templates/outline.md)提出草稿，每頁一段。
+2. LAYER 依 [outline 樣板](../../templates/outline.md)提出草稿：以節為單位，每節一段，節底下列出頁標題。
 3. 使用者給回饋，雙方迭代草稿，直到使用者滿意。
 4. **使用者明確確認後才寫檔。**沒有明確確認，就只在對話中呈現草稿。
 
@@ -23,6 +23,7 @@ description: 與使用者來回討論簡報的 brief 與 outline，確認後才�
 - 確認前，草稿只留在對話中，不寫任何檔案。
 - 確認後寫入 `outline.md`（LAYER 擁有）。只有在 brief 本身有經過確認的變動時，才修改 `brief.md`（CHU² 擁有）。
 - 保留使用者既有的編輯與這次沒有提到的段落。
+- 既有的 `outline.md` 若是舊格式（一頁一筆、沒有節識別），照常讀取，使用者要求才轉成節的格式。
 - `outline.md` 依[共用工作流程的規則](../../references/workflow.md#inputs-and-decisions)以頁面標題指稱投影片。
 - 不碰 `slides.md`、`sources.md`、`theme.css`。
 - 不建置、不匯出、不跑 review，也不渲染簡報。若共用工作流程要求渲染或匯出，本操作不執行。
