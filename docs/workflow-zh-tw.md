@@ -41,8 +41,8 @@ RAS 是 **RAISE A SLIDE**，目標是為特定講者、觀眾與場合製作簡�
 | 角色 | 擁有的檔案 | 交付物 | 完成判準 |
 | --- | --- | --- | --- |
 | 🎧 CHU² | `brief.md` | brief | 聽眾、一句核心訊息，以及 Occasion 區塊（活動、日期、場地限制、講話時間、問答時間）都已寫明 |
-| 🎤 LAYER | `outline.md`、`sources.md`、`blog/index.md`、`proposals/` | 依 [outline 樣板](../templates/outline.md)寫成的 outline（含每頁的 `layout:` 欄位）；交給 LOCK 寫進 `slides.md` 的投影片文字與備註；來源條目；`blog` 操作時為文章草稿；`cfp` 操作時為每場徵稿一份投稿檔 | 每頁只有一個目的；每個主張與圖片都能追到來源條目 |
-| 🎹 PAREO | `theme.css` | `theme.css` 的變更；每頁 `layout:` 欄位的值，由 LAYER 寫進 `outline.md`；圖片條目，由 LAYER 寫進 `sources.md` | 版面決策在渲染前就寫下來，LOCK 與 MASKING 可以拿渲染結果對照 |
+| 🎤 LAYER | `outline.md`、`sources.md`、`blog/index.md`、`proposals/` | 依 [outline 樣板](../templates/outline.md)寫成的 outline（以節組織，每節有時間預算與頁標題清單）；交給 LOCK 寫進 `slides.md` 的投影片文字與備註；來源條目；`blog` 操作時為文章草稿；`cfp` 操作時為每場徵稿一份投稿檔 | 每頁只有一個目的；每個主張與圖片都能追到來源條目 |
+| 🎹 PAREO | `theme.css` | `theme.css` 的變更；每頁的版面決策，投影片寫出來之前由 LAYER 寫進 `outline.md`，之後由該頁的 `_class` 承載；圖片條目，由 LAYER 寫進 `sources.md` | 版面決策在渲染前就寫下來，LOCK 與 MASKING 可以拿渲染結果對照 |
 | 🎸 LOCK | `slides.md`、建置產物（`dist/`、`.ras/` 的建置與檢查檔） | 來源雜湊、報告路徑，以及實際執行過的指令與結果 | 用回報的指令能從來源建置出這份簡報 |
 | 🥁 MASKING | `review.md`（可選的人讀筆記）、`.ras/reviews.json`（權威） | 以 `review:record` 寫入的紀錄 | 每個問題都有頁面標題、影響與修正方式；渲染後檢查、事實審閱（`kind: factual`：論證與來源是否成立、技術陳述是否正確、版本與日期是否仍有效）、觀眾審閱（`kind: audience`，定義見[審閱與驗證](review-zh-tw.md#觀眾審閱)）與圖片權利稽核都有紀錄 |
 
@@ -131,9 +131,13 @@ flowchart TD
 讀寫之前先問是哪一份，不要猜。
 
 `brief.md` 隨需求更新，`outline.md` 依 [outline 樣板](../templates/outline.md)保存敘事計畫。
+outline 以節組織：每節有短識別、標題與時間預算，底下以標題列出各頁。
+每節第一頁的講者備註以節標記開頭，`[m:ss] Section <id>: "<標題>" (budget m:ss)`，
+`slides.md` 就是靠它指回 outline。投影片本身不帶識別。
 所有地方都以標題指稱投影片：這些檔案、`sources.md`、審閱發現與筆記，以及回覆講者時。
 標題旁可以附上頁碼方便參考，但插頁或拆頁就會位移，
 `slides.md` 的行號更會立刻過期，所以不要引用行號。
+節出現之前寫成的 outline（一頁一筆、沒有識別）照原樣讀取，使用者要求時才轉換。
 `--plan` 交付符合樣板格式的大綱後停止。
 使用者要求製作投影片時，持續完成撰寫、繪製、檢查與修正，不必為每個可還原步驟重複詢問。
 `outline` 與 `--plan` 不同：`outline` 是來回討論，使用者確認後才寫入 `outline.md`；`--plan` 則是一次產出大綱後就停止。
@@ -150,7 +154,7 @@ flowchart TD
 - 標題說出這一頁呈現的內容。
 - 每一行看得到的文字都要帶資訊。不要把簡報自己的帳目放上投影片：頁數或項目數、「N 件事」式的框架、預告，以及關於簡報本身或作者把握程度的標籤。段落頁的副標只有在真的說了什麼時才放，否則不放。
 - 保留跨頁的逐步揭露。頁數不能代替時間預算：五秒的短句與兩分鐘的程式解說需要不同時間。
-- 口說解釋、停頓、轉場與可刪段落放在講者備註；編輯歷程與查證細節放在 `sources.md` 或 `review.md`。
+- 口說解釋、停頓、轉場與可刪段落放在講者備註；編輯歷程與查證細節放在 `sources.md` 或 `review.md`。`outline.md` 與 `brief.md` 同樣適用：只寫目前的計畫，編輯歷程交給 git、`sources.md` 或 `review.md`。
 - 懷疑、表態與出處說明（「這是我的看法」「出自文件，沒有實測」）用說的，放在備註，不放上投影片。
 - 保留作者語氣，不捏造軼事、觀眾反應、引言、效能數據或技術主張。
 - 新增具時效性的技術主張時，查核第一手文件或原始碼並記錄版本／日期；區分已發布行為、提案、範例與假設。

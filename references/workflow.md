@@ -42,8 +42,8 @@ that owner instead of editing the file themselves.
 | Role | Owns | Deliverable | Done when |
 | --- | --- | --- | --- |
 | 🎧 CHU² | `brief.md` | The brief | Audience, one-sentence takeaway, and the Occasion block (event, date, venue constraints, talk time, question time) are all stated |
-| 🎤 LAYER | `outline.md`, `sources.md`, `blog/index.md`, `proposals/` | The outline in the [outline template](../templates/outline.md), including each slide's `layout:` field; slide text and notes handed to LOCK for `slides.md`; source entries; for `blog`, the article draft; for `cfp`, one proposal file per call | Every slide has one purpose; every claim and image traces to a source entry |
-| 🎹 PAREO | `theme.css` | The `theme.css` change; the value of each slide's `layout:` field, which LAYER records in `outline.md`; image entries, which LAYER records in `sources.md` | Layout decisions are written down before rendering, so LOCK and MASKING can compare the render against them |
+| 🎤 LAYER | `outline.md`, `sources.md`, `blog/index.md`, `proposals/` | The outline in the [outline template](../templates/outline.md), organised by section, with each section's time budget and page titles; slide text and notes handed to LOCK for `slides.md`; source entries; for `blog`, the article draft; for `cfp`, one proposal file per call | Every slide has one purpose; every claim and image traces to a source entry |
+| 🎹 PAREO | `theme.css` | The `theme.css` change; each slide's layout decision, which LAYER records in `outline.md` until the slides exist and which the slide's `_class` carries afterwards; image entries, which LAYER records in `sources.md` | Layout decisions are written down before rendering, so LOCK and MASKING can compare the render against them |
 | 🎸 LOCK | `slides.md`, build output (`dist/`, `.ras/` build and check files) | Source hash, report paths, and the commands actually run with their outcomes | The deck builds from source with the reported commands |
 | 🥁 MASKING | `review.md` (optional human-readable notes), `.ras/reviews.json` (authoritative) | Records written with `review:record` | Every finding has a page heading, impact, and fix; rendered-page inspection, the factual review (`kind: factual`: argument and sources hold up, technical statements are correct, versions and dates are still valid), the audience review (`kind: audience`, defined in [review and verification](review.md#audience-review)), and the image-rights audit are recorded |
 
@@ -125,11 +125,17 @@ in reach, or the request names none and none is active), ask which one before
 reading or writing it; do not guess.
 
 Keep `brief.md` as the evolving brief and `outline.md` as the narrative plan,
-following the [outline template](../templates/outline.md). Refer to slides by
-heading everywhere: in these files, `sources.md`, review findings and notes, and
-replies to the speaker. A page number can accompany the heading as a convenience,
-but it shifts when slides are added or split, and `slides.md` line numbers go
-stale at once, so do not cite them. For `--plan`, stop after a
+following the [outline template](../templates/outline.md). The outline is
+organised by section: each section has a short id, a title, and a time budget,
+and lists its pages by title. The first slide of each section starts its speaker
+notes with a section marker, `[m:ss] Section <id>: "<title>" (budget m:ss)`, which is how
+`slides.md` points back to the outline. A slide carries no id of its own. Refer
+to slides by heading everywhere: in these files, `sources.md`, review findings
+and notes, and replies to the speaker. A page number can accompany the heading
+as a convenience, but it shifts when slides are added or split, and `slides.md`
+line numbers go stale at once, so do not cite them. An outline written before
+sections existed (one entry per slide, no ids) is read as it is; convert it only
+when the user asks. For `--plan`, stop after a
 concrete outline in the template's format. For a request to make the slides,
 continue through authoring, rendering, inspection, and fixes without requiring
 another approval for each reversible step. `outline` differs from `--plan`: it
@@ -160,7 +166,9 @@ which needs no deck kit (see
   budget: a five-second statement and a two-minute code explanation differ.
 - Put spoken explanations, pauses, transitions, and optional cuts in speaker
   notes. Put editorial history and verification detail in `sources.md` or
-  `review.md`, not in the speaker's live cue sheet.
+  `review.md`, not in the speaker's live cue sheet. `outline.md` and `brief.md`
+follow the same rule: they state the plan as it stands, and their editing history
+goes to git, `sources.md`, or `review.md`.
 - Doubt, opinion markers, and provenance ("this is my view", "from the docs,
   not measured") are spoken. They go in the notes, not on the slide.
 - Preserve a supplied author's voice. Do not invent anecdotes, audience

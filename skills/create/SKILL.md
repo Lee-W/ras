@@ -13,6 +13,8 @@ description: 使用 RAS 從主題、brief、outline 或素材建立 Marp 簡報�
 
 建立新簡報時，用 `scripts/ras.mjs init` 初始化 deck，更新它的 brief、outline、來源紀錄、
 投影片文字與講者備註，並選擇主題。投影片文字與備註依[撰寫原則](../../references/workflow.md#authoring)。初始化產生的範例只是可用的樣板，不是使用者完成的內容。
+Outline 以節組織（見 [outline 樣板](../../templates/outline.md)），寫投影片時，每節第一頁的講者備註第一行寫節標記；`--plan` 產出的大綱也照這個格式。
+既有的 `outline.md` 若是舊格式（一頁一筆、沒有節識別），照常讀取，不補節標記。
 所有使用者提供與自行選用的圖片，都依[圖片權利與出處標示](../../references/image-rights.md)檢查。
 接著依[審查與驗證](../../references/review.md)繼續，修正問題，並交付 Markdown、HTML、PDF 與實際的驗證證據。
 

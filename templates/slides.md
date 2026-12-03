@@ -12,7 +12,10 @@ description: A short RAS example about shaping an audience-first presentation.
 
 RAISE A SLIDE · A five-minute example
 
-<!-- Open with the title. Ask the audience to think of the last presentation they remembered. -->
+<!--
+[0:00] Section open: "Open on the question" (budget 1:00)
+Open with the title. Ask the audience to think of the last presentation they remembered.
+-->
 
 ---
 
@@ -35,7 +38,10 @@ RAISE A SLIDE · A five-minute example
 
 Every slide that follows supports that one answer.
 
-<!-- Transition from the central takeaway to the structure of the talk. -->
+<!--
+[1:00] Section build: "Build the argument from the takeaway" (budget 2:30)
+Transition from the central takeaway to the structure of the talk.
+-->
 
 ---
 
@@ -91,7 +97,10 @@ def prepare_talk(audience, takeaway):
 <!-- _class: statement -->
 # Pause before<br>the **closing** question.
 
-<!-- Demonstrate the pause. Wait before moving to the final page. -->
+<!--
+[3:30] Section close: "Close on the same question" (budget 1:30)
+Demonstrate the pause. Wait before moving to the final page.
+-->
 
 ---
 
