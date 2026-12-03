@@ -31,12 +31,13 @@ description: 與使用者來回討論簡報的 brief 與 outline，確認後才�
 
 ## 與其他操作的分工
 
+- `brainstorm`：題目、角度或核心訊息還沒定時先用它，產物是確認過的 `brief.md`。
 - `outline`：討論並迭代敘事結構，產物是確認過的 `outline.md`。
 - `create --plan`：一次產出大綱後就停止，不做來回討論。
 - `create`：從主題或 brief 一路做到簡報。
 - `revise`：修改既有簡報的投影片與講者備註，不是重新討論結構。
 
-使用者說「我想先聊聊結構」時用 `outline`；說「給我一份大綱就好」時用 `create --plan`。
+使用者說「我想先聊聊結構」時用 `outline`；說「給我一份大綱就好」時用 `create --plan`；還不知道要講什麼角度時用 `brainstorm`。
 
 ## 沒有 deck 目錄時
 

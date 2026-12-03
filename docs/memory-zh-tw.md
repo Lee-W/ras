@@ -22,7 +22,7 @@ RAS 從三層讀取偏好。目前的需求與 brief 優先於所有層；各層
 
 ## 讀取與優先順序
 
-開始 create、revise、review 或 export 時，讀取所選專案可用的記憶。
+開始 create、revise、review、export 或 brainstorm 時，讀取所選專案可用的記憶。
 在已初始化的簡報內執行 `npm run memory -- list`；不適合安裝相依套件時，也可以直接讀取 `.ras/memory.json`。
 最多使用十筆相關條目，先比對目前觀眾、工作與主題，再優先採用近期回饋。
 若某條目實際改變決策，應指出該條目。

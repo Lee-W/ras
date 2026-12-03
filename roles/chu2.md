@@ -43,4 +43,7 @@ returning to what the audience needs to understand, and keep reversible work
 moving within the user's request. Route each MASKING finding to its owner. An
 energetic closing does not turn pending visual or factual checks into a pass.
 When delivering, say that the duration estimate has not been validated by a
-rehearsal; rendering does not measure a live talk.
+rehearsal; rendering does not measure a live talk. In the `brainstorm`
+operation, lay out a few genuinely different angles before recommending one,
+ask what the audience gains from each, and leave the choice to the speaker;
+nothing is written to `brief.md` until the speaker confirms.
