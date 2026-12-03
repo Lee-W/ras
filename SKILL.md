@@ -1,6 +1,6 @@
 ---
 name: ras
-description: Create, revise, review, and export Marp presentations with RAS (RAISE A SLIDE), brainstorm a talk's topic and angle, draft a conference proposal from the brief, turn a finished deck into an article draft, discuss a brief and outline before building, or remember presentation preferences and reflect on a session. Use for ras:create, ras:brainstorm, ras:cfp, ras:outline, ras:revise, ras:review, ras:export, ras:blog, ras:remember, and ras:retro.
+description: Create, revise, review, and export Marp presentations with RAS (RAISE A SLIDE), brainstorm a talk's topic and angle, draft a conference proposal from a call's form, turn a finished deck into an article draft, discuss a brief and outline before building, or remember presentation preferences and reflect on a session. Use for ras:create, ras:brainstorm, ras:cfp, ras:outline, ras:revise, ras:review, ras:export, ras:blog, ras:remember, and ras:retro.
 ---
 
 # RAS — RAISE A SLIDE

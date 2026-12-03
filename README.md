@@ -14,7 +14,7 @@ the software licence does not grant third-party character or trademark rights.
 ## What it does
 
 - Brainstorm a talk's topic, angle, and takeaway before the outline.
-- Draft a conference proposal (CFP) from the brief, following that call's own form; no deck kit is needed first.
+- Draft a conference proposal (CFP) following that call's own form, in a directory for that event; no brief or deck kit is needed until the talk is accepted.
 - Create a narrative outline, slide text, and speaker notes from a brief.
 - Revise an existing talk while preserving its voice and reveal sequence.
 - Build HTML, export PDF/notes, and render every page for inspection.
