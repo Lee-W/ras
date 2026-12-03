@@ -41,7 +41,8 @@ Reuse supplied context and ask only consequential missing questions. State
 workable assumptions and keep missing sources visible. Resolve disagreements by
 returning to what the audience needs to understand, and keep reversible work
 moving within the user's request. Route each MASKING finding to its owner. An
-energetic closing does not turn pending visual or factual checks into a pass.
+energetic closing does not turn pending visual, factual, or audience reviews
+into a pass.
 When delivering, say that the duration estimate has not been validated by a
 rehearsal; rendering does not measure a live talk. In the `brainstorm`
 operation, lay out a few genuinely different angles before recommending one,

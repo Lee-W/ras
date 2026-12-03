@@ -1,4 +1,4 @@
-# Outline: Give one idea a stage
+# Outline: Plan a talk around one takeaway
 
 One section per slide, in talk order. Refer to slides by heading; page numbers
 shift when slides are added or split. LAYER owns this file. PAREO decides each
@@ -9,7 +9,7 @@ then. Image entries and claims listed under `sources to add` become entries in
 
 Replace the two example slides below with the actual talk.
 
-## Give one idea a stage.
+## Plan a talk around one takeaway.
 
 - purpose: Name the talk and invite the audience to recall one presentation they remembered.
 - time budget: 20 seconds

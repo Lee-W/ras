@@ -44,7 +44,7 @@ npm run preview
 ```
 
 接著編輯 `brief.md`、`slides.md`、`sources.md` 與 `theme.css`。
-初始專案包含可直接執行的十頁原創範例 **Give one idea a stage**，可替換成自己的內容。
+初始專案包含可直接執行的十頁原創範例 **Plan a talk around one takeaway**，可替換成自己的內容。
 產生器會複製建置工具與鎖定相依套件版本的檔案；即使把專案移離本儲存庫，仍可獨立使用。
 目標目錄必須尚未存在。
 
@@ -63,7 +63,7 @@ npm run preview
 | `npm run preview` | 在 `http://127.0.0.1:4173` 開啟本機預覽服務 |
 | `npm run doctor` | 診斷 Node、瀏覽器與設定 |
 | `npm run status` | 顯示機器檢查、審閱狀態，以及過期的證據 |
-| `npm run review:record -- <review.json>` | 記錄實際完成的視覺或事實審閱 |
+| `npm run review:record -- <review.json>` | 記錄實際完成的視覺、事實或觀眾審閱 |
 | `npm run memory -- list` | 讀取目前專案儲存的偏好 |
 | `npm run blog` | 由 `slides.md` 產生通用 Markdown 文章草稿 `blog/index.md`；可加 `--screenshots`、`--out <dir>`、`--force` |
 
@@ -251,7 +251,8 @@ flowchart TD
 
 ## 品質與範圍
 
-機器檢查通過後，視覺與事實審閱仍是 **pending**。
+機器檢查通過後，視覺、事實與觀眾審閱仍是 **pending**。
+觀眾審閱是由沒有參與撰寫的人，以觀眾的身分逐頁讀完整份簡報。
 請檢查最新 PNG 與來源，再以審閱前取得的雜湊、實際頁面涵蓋範圍與觀察結果執行 `review:record`。
 `status` 會在原始碼、需求、大綱或來源改變時指出過期紀錄。
 匯出可用於草稿，驗證報告會保留實際狀態；上台時間在排練前都只是估計。
@@ -289,7 +290,7 @@ Mermaid 會內嵌標籤字型。其他文字系統或品牌字型可放入專案
 | --- | --- |
 | [工作流程](docs/workflow-zh-tw.md) | 角色分工、各操作路線、交付方式，以及每條規則放在哪裡 |
 | [Marp 撰寫指南](docs/marp-zh-tw.md) | 投影片、備註、主題、Mermaid 與本機素材 |
-| [審閱與驗證](docs/review-zh-tw.md) | 機器檢查、視覺／事實審閱與紀錄有效性 |
+| [審閱與驗證](docs/review-zh-tw.md) | 機器檢查、視覺／事實／觀眾審閱與紀錄有效性 |
 | [圖片權利與標示](docs/image-rights-zh-tw.md) | 提供圖片的使用依據、權利人標示與最終產出查核 |
 | [專案記憶](docs/memory-zh-tw.md) | 記憶的三層、remember、retro、儲存範圍與優先順序 |
 | [Wei profile](profiles/wei.md) | 講者 profile 範例，另有[風格研究](profiles/wei-style-study.md)，舊格式說明在同一份 profile 內（英文） |

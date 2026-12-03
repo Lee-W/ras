@@ -3,12 +3,12 @@ marp: true
 theme: ras
 size: 16:9
 paginate: true
-title: Give one idea a stage
+title: Plan a talk around one takeaway
 description: A short RAS example about shaping an audience-first presentation.
 ---
 
 <!-- _class: title -->
-# Give one idea<br>a **stage**.
+# Plan a talk around<br>**one takeaway**.
 
 RAISE A SLIDE · A five-minute example
 
@@ -24,22 +24,22 @@ RAISE A SLIDE · A five-minute example
 ---
 
 <!-- _class: statement -->
-# Start there.
+# That answer goes<br>into the **brief**.
 
 <!-- The answer is the brief. We can choose the supporting evidence after we know what it should establish. -->
 
 ---
 
 <!-- _class: section -->
-# Build the argument.
+# Build the argument from the takeaway.
 
-One useful step at a time.
+Every slide that follows supports that one answer.
 
 <!-- Transition from the central takeaway to the structure of the talk. -->
 
 ---
 
-# Give each slide a job.
+# A slide sets up, explains, shows, or resolves.
 
 | Job | What the audience gains |
 | --- | --- |
@@ -52,7 +52,7 @@ One useful step at a time.
 
 ---
 
-# Make the sequence visible.
+# Question first, then example, insight, and action.
 
 ```mermaid
 flowchart LR
@@ -64,7 +64,7 @@ flowchart LR
 ---
 
 <!-- _class: compare -->
-# Screen and voice work together.
+# The screen shows the claim; your voice explains it.
 
 <div class="columns">
 <div><h2>On screen</h2><p>A short claim.</p><p>A useful image.</p><p>A readable example.</p></div>
@@ -76,7 +76,7 @@ flowchart LR
 ---
 
 <!-- _class: code -->
-# Show just enough code.
+# Code shows only the lines you explain.
 
 ```python
 def prepare_talk(audience, takeaway):
@@ -84,14 +84,12 @@ def prepare_talk(audience, takeaway):
     return adapt_examples(outline, audience)
 ```
 
-An illustrative example, not a library API.
-
-<!-- This is pseudocode. Keep the example small enough to explain without asking the audience to read ahead. -->
+<!-- Say that this is pseudocode, not a library API. Keep the example small enough to explain without asking the audience to read ahead. -->
 
 ---
 
 <!-- _class: statement -->
-# Leave room<br>for a **pause**.
+# Pause before<br>the **closing** question.
 
 <!-- Demonstrate the pause. Wait before moving to the final page. -->
 

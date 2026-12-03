@@ -17,6 +17,6 @@ copy dependency assets into repository source.
 
 Run `npm run validate` and `npm test` after relevant code changes. Build/export
 a standalone generated project for changes to rendering or dependency versions.
-Automated checks do not certify visual or factual review. Inspect changed pages
+Automated checks do not certify visual, factual, or audience review. Inspect changed pages
 and retain the reviewed source hash. Do not publish or install globally unless
 the user requests it.

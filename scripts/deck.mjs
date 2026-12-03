@@ -14,7 +14,7 @@ import { readConfig } from './config.mjs';
 import { prepareFonts } from './fonts.mjs';
 import { runMain } from './cli.mjs';
 import { probeSlide } from './probe.mjs';
-import { reviewState } from './review.mjs';
+import { field, kinds, reviewState } from './review.mjs';
 
 export async function build(root = process.cwd()) {
   root = path.resolve(root);
@@ -97,12 +97,12 @@ export async function check(root = process.cwd(), { tolerateFailure = false } = 
   if (await renderHash(built.root) !== built.sourceHash) report.problems.push('Source changed during verification; run check again');
   report.passed = !report.problems.length && report.pages.every(page => !page.problems.length);
   const reviews = await reviewState(built.root, built.sourceHash);
-  Object.assign(report, { contextHash: reviews.contextHash, visualReview: reviews.visualReview, factualReview: reviews.factualReview });
+  Object.assign(report, { contextHash: reviews.contextHash, ...Object.fromEntries(kinds.map(kind => [field(kind), reviews[field(kind)]])) });
   await writeFile(path.join(built.root, '.ras', 'check.json'), JSON.stringify(report, null, 2) + '\n');
   for (const problem of report.problems) console.error(problem);
   for (const page of report.pages) for (const problem of page.problems) console.error(`Slide ${page.page}: ${problem}`);
   if (!report.passed && !tolerateFailure) throw new Error('Verification failed. See .ras/check.json');
-  if (report.passed) console.log(`Checked ${report.slides} slides. Visual and factual review remain separate.`);
+  if (report.passed) console.log(`Checked ${report.slides} slides. Visual, factual, and audience review remain separate.`);
   return { built, report };
 }
 

@@ -209,7 +209,7 @@ Validated locally on 2026-09-25, macOS arm64:
   Taiwanese Mandarin headings, body text, code comments, and Mermaid labels. Diagram labels
   fit their nodes, use SVG text, and embed their fonts. All four copied font
   licence notices match the installed dependency files byte-for-byte.
-- Review tests cover separate machine/visual/factual states, partial coverage,
+- Review tests cover separate machine/visual/factual/audience states, partial coverage,
   stale hashes, and creation/deletion of brief, outline, and source ledger files.
   Real export tests verify that recorded reviews survive rebuilds and that
   exported verification changes from pending to passed to stale with the evidence.
