@@ -14,7 +14,7 @@ const operationFiles = {
   brainstorm: ['references/workflow.md', 'references/memory.md', 'templates/brief.md', ...roles(['chu2'])],
   cfp: ['references/workflow.md', 'references/memory.md', ...roles(['chu2', 'layer'])],
   outline: ['references/workflow.md', 'templates/outline.md', ...roles(['chu2', 'layer'])],
-  revise: [...authoring.filter(file => file !== 'templates/outline.md'), ...allRoles],
+  revise: [...authoring, ...allRoles],
   review: ['references/workflow.md', 'references/review.md', 'references/image-rights.md', ...roles(['masking', 'lock'])],
   export: ['references/workflow.md', 'references/marp.md', 'references/review.md', 'references/image-rights.md', ...roles(['lock', 'masking'])],
   blog: ['references/workflow.md', 'references/image-rights.md', ...roles(['layer', 'chu2'])],
