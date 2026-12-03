@@ -43,6 +43,9 @@ description: 與使用者來回討論簡報的 brief 與 outline，確認後才�
 
 先向使用者確認 deck 目錄的目的地，因為 `outline.md` 要存放在那裡。使用者同意後，以
 `scripts/ras.mjs init <destination>` 建立，再寫入 `outline.md`。使用者不同意，就只在對話中提供草稿，不寫檔。
+目前在投稿目錄（只有 `brief.md` 與 `proposals/`）時，依
+[共用工作流程的錄取之後流程](../../references/workflow.md#talk-directories-and-proposal-directories)：
+先 `init` 新 deck，把投稿目錄的 `brief.md` 與錄取的那份 proposal 複製進去，再寫 `outline.md`。
 
 ## 純聊天宿主
 
