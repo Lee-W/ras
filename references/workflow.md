@@ -41,7 +41,7 @@ that owner instead of editing the file themselves.
 
 | Role | Owns | Deliverable | Done when |
 | --- | --- | --- | --- |
-| 🎧 CHU² | `brief.md` | The brief | Audience, one-sentence takeaway, duration, and venue constraints are all stated |
+| 🎧 CHU² | `brief.md` | The brief | Audience, one-sentence takeaway, and the Occasion block (event, date, venue constraints, talk time, question time) are all stated |
 | 🎤 LAYER | `outline.md`, `sources.md`, `blog/index.md`, `proposals/` | The outline in the [outline template](../templates/outline.md), including each slide's `layout:` field; slide text and notes handed to LOCK for `slides.md`; source entries; for `blog`, the article draft; for `cfp`, one proposal file per call | Every slide has one purpose; every claim and image traces to a source entry |
 | 🎹 PAREO | `theme.css` | The `theme.css` change; the value of each slide's `layout:` field, which LAYER records in `outline.md`; image entries, which LAYER records in `sources.md` | Layout decisions are written down before rendering, so LOCK and MASKING can compare the render against them |
 | 🎸 LOCK | `slides.md`, build output (`dist/`, `.ras/` build and check files) | Source hash, report paths, and the commands actually run with their outcomes | The deck builds from source with the reported commands |
@@ -111,8 +111,12 @@ inspection remain pending.
 ## Inputs and decisions
 
 Read the supplied brief, outline, material, and existing deck before asking
-questions. Identify audience/prior knowledge, talk duration, central takeaway,
-occasion/date, slide language, speaking language, and required template.
+questions. Identify audience/prior knowledge, central takeaway, angle, the
+brief's Occasion block (event, date, venue constraints, talk time and question
+time kept apart), slide language, speaking language, and required template.
+A brief in a proposal directory has no Occasion block: the occasion belongs to
+the appearance, so it is added once the deck exists. A brief written before
+these fields existed is read as it is; do not add the fields unasked.
 Ask only for consequential missing information. State low-risk assumptions and
 continue. A supplied topic or outline is enough to start a draft.
 
@@ -288,7 +292,7 @@ A talk can have two kinds of directory, and a proposal does not need the first:
   It has no `.ras/memory.json`, so those operations read only the active profile.
 - Once a proposal is accepted, `init` a new deck, replace the example `brief.md`
   with the proposal directory's, copy only the accepted proposal into the deck's
-  `proposals/`, and add the occasion details (event, date, venue limits, talk and question lengths) to the brief. The deck must stand on
+  `proposals/`, and add the Occasion block to the brief. The deck must stand on
   its own, so copy rather than refer to files outside it. The two briefs will
   drift on purpose: the deck's is the contract for this appearance, the proposal
   directory's is the starting point for the next call. Before the next call,

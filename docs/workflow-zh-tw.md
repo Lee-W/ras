@@ -40,7 +40,7 @@ RAS 是 **RAISE A SLIDE**，目標是為特定講者、觀眾與場合製作簡�
 
 | 角色 | 擁有的檔案 | 交付物 | 完成判準 |
 | --- | --- | --- | --- |
-| 🎧 CHU² | `brief.md` | brief | 聽眾、一句核心訊息、時間與場地限制都已寫明 |
+| 🎧 CHU² | `brief.md` | brief | 聽眾、一句核心訊息，以及 Occasion 區塊（活動、日期、場地限制、講話時間、問答時間）都已寫明 |
 | 🎤 LAYER | `outline.md`、`sources.md`、`blog/index.md`、`proposals/` | 依 [outline 樣板](../templates/outline.md)寫成的 outline（含每頁的 `layout:` 欄位）；交給 LOCK 寫進 `slides.md` 的投影片文字與備註；來源條目；`blog` 操作時為文章草稿；`cfp` 操作時為每場徵稿一份投稿檔 | 每頁只有一個目的；每個主張與圖片都能追到來源條目 |
 | 🎹 PAREO | `theme.css` | `theme.css` 的變更；每頁 `layout:` 欄位的值，由 LAYER 寫進 `outline.md`；圖片條目，由 LAYER 寫進 `sources.md` | 版面決策在渲染前就寫下來，LOCK 與 MASKING 可以拿渲染結果對照 |
 | 🎸 LOCK | `slides.md`、建置產物（`dist/`、`.ras/` 的建置與檢查檔） | 來源雜湊、報告路徑，以及實際執行過的指令與結果 | 用回報的指令能從來源建置出這份簡報 |
@@ -122,7 +122,9 @@ flowchart TD
 ## 輸入與決策
 
 先讀取已有的需求、大綱、素材與簡報，再詢問會影響結果的缺漏。
-確認觀眾與先備知識、演講時間、核心訊息、場合與日期、投影片語言、口說語言及指定範本。
+確認觀眾與先備知識、核心訊息、角度、brief 的 Occasion 區塊（活動、日期、場地限制，講話時間與問答時間分開寫）、投影片語言、口說語言及指定範本。
+投稿目錄裡的 brief 沒有 Occasion 區塊：場合屬於某一次上台，簡報建立之後才補。
+這些欄位出現之前寫成的 brief 照原樣讀取，不要未經要求就補欄位。
 低風險假設可以明確說明後繼續；只有主題或大綱也足以開始草稿。
 
 目標簡報或投稿目錄不唯一時（觸及多個，或需求沒有指定、也沒有正在操作的），
@@ -241,7 +243,7 @@ node /path/to/ras/scripts/ras.mjs upgrade ./my-talk --yes    # 實際寫入
   `outline` 與 `create` 需要簡報目錄。以題目命名、不帶日期：同一場演講常常跨好幾年投稿。
   投稿目錄沒有 `.ras/memory.json`，這些操作在那裡只讀目前的 profile。
 - 投稿錄取之後，`init` 一個新的簡報目錄，用投稿目錄的 `brief.md` 換掉範例 brief，
-  只把錄取的那份 proposal 複製進簡報的 `proposals/`，並在 brief 補上場合資訊（活動、日期、場地限制、講話與問答時間）。
+  只把錄取的那份 proposal 複製進簡報的 `proposals/`，並在 brief 補上 Occasion 區塊。
   簡報必須自足，所以用複製、不引用外部檔案。兩份 brief 會刻意分岔：簡報裡的是這一次上台的準則，
   投稿目錄裡的是下一次投稿的起點；下一次投稿前，先和最近一次簡報的 brief 比對。
 - 沒有徵稿的場次（受邀、內部分享）沒有投稿目錄：直接 `init` 簡報。
