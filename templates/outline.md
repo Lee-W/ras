@@ -31,7 +31,20 @@ and LAYER records it here. Once the slides are written, their `_class` is the
 layout and this file stops tracking it. Image entries and claims that need a
 source become entries in `sources.md`.
 
+`## Commitments` comes before the first section. When the talk was accepted from a
+proposal (the one under `proposals/` whose `Status` is `accepted`), list every
+promise it made to reviewers: the title, each concrete "you will see X" or "you
+will take away Y" in the abstract, each section of its outline field, the length,
+the level, and what the notes told the reviewers. One line per promise, in one of
+three states: kept, with the section id it lands in; narrowed, with what it became;
+or dropped, with the reason and the date the speaker confirmed it. Without an
+accepted proposal, write `none`.
+
 Replace the example sections below with the actual talk.
+
+## Commitments
+
+none; this example talk was not accepted from a proposal
 
 ## open. Open on the question (1:00, cum. 1:00)
 

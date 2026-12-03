@@ -80,7 +80,7 @@ theme. The collaboration voice defines plain output and artifact-format boundari
 | create --plan | CHU² briefs → LAYER outlines, with PAREO's visual suggestions when useful | Outline, time budget, assumptions, missing sources |
 | brainstorm | CHU² reads the context, lays out distinct angles with the user, and tests each premise → user chooses → CHU² drafts the brief | Confirmed `brief.md`, or the shortlisted angles kept in the conversation; no outline or slides; existing reviews become stale when `brief.md` changes |
 | cfp | CHU² reads the brief and project memory, then gets the call's form → LAYER drafts each field within its limit → CHU² checks the answers against the brief → user confirms | Confirmed `proposals/<slug>.md` and each field's length against its limit; nothing is submitted; existing reviews stay current |
-| outline | CHU² clarifies the brief with the user → LAYER drafts and iterates the outline, with PAREO's visual suggestions when useful → user confirms | Confirmed `outline.md` (and `brief.md` if changed); no rendered slides; existing reviews become stale |
+| outline | CHU² clarifies the brief with the user, reading the accepted proposal if there is one → LAYER drafts, accounting for the proposal's commitments, and iterates the outline, with PAREO's visual suggestions when useful → user confirms | Confirmed `outline.md` (and `brief.md` if changed); no rendered slides; existing reviews become stale |
 | revise | CHU² scopes the feedback → relevant writing/design pass → LOCK updates → MASKING rechecks | Requested changes, `outline.md` and the section markers updated when a section changed, and a review of the latest render |
 | review | MASKING leads, consulting LAYER/PAREO criteria as needed | Findings and review status; editable source stays unchanged |
 | export | LOCK builds/checks/exports → MASKING inspects or verifies a matching prior review → CHU² delivers | Artifacts plus actual verification status |
@@ -144,7 +144,9 @@ confirms, while `--plan` produces one outline and stops. `brainstorm` comes
 before both: it settles the topic, angle, and takeaway in conversation and
 writes only `brief.md`, after the user confirms. `cfp` answers one call's own form
 from the brief and writes the confirmed answers to `proposals/<slug>.md`; it
-never submits the form. `brainstorm` and `cfp` also run in a proposal directory,
+never submits the form. Once a proposal is accepted, `outline` reads it and its
+Commitments section accounts for each promise (kept, narrowed, or dropped); `cfp`
+never writes the outline. `brainstorm` and `cfp` also run in a proposal directory,
 which needs no deck kit (see
 [talk directories and proposal directories](#talk-directories-and-proposal-directories)).
 
