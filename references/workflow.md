@@ -41,8 +41,8 @@ that owner instead of editing the file themselves.
 
 | Role | Owns | Deliverable | Done when |
 | --- | --- | --- | --- |
-| 🎧 CHU² | `brief.md` | The brief | Audience, one-sentence takeaway, and, for a brief in a deck, the Occasion block (event, date, venue constraints, talk time, question time) are all stated |
-| 🎤 LAYER | `outline.md`, `sources.md`, `blog/index.md`, `proposals/` | The outline in the [outline template](../templates/outline.md), organised by section, with each section's time budget and page titles; slide text and notes handed to LOCK for `slides.md`; source entries; for `blog`, the article draft; for `cfp`, one proposal file per call | Every slide has one purpose; every claim and image traces to a source entry |
+| 🎧 CHU² | `brief.md` | The brief | Audience, one-sentence takeaway, and the Occasion block (event, date, venue constraints, talk time, question time) are all stated |
+| 🎤 LAYER | `outline.md`, `sources.md`, `blog/index.md`, proposal files (`proposals/` in a deck, `<talk>.md` in a pitch directory) | The outline in the [outline template](../templates/outline.md), organised by section, with each section's time budget and page titles; slide text and notes handed to LOCK for `slides.md`; source entries; for `blog`, the article draft; for `cfp`, one proposal file per call and talk | Every slide has one purpose; every claim and image traces to a source entry |
 | 🎹 PAREO | `theme.css` | The `theme.css` change; each slide's layout decision, which LAYER records in `outline.md` until the slides exist and which the slide's `_class` carries afterwards; image entries, which LAYER records in `sources.md` | Layout decisions are written down before rendering, so LOCK and MASKING can compare the render against them |
 | 🎸 LOCK | `slides.md`, build output (`dist/`, `.ras/` build and check files) | Source hash, report paths, and the commands actually run with their outcomes | The deck builds from source with the reported commands |
 | 🥁 MASKING | `review.md` (optional human-readable notes), `.ras/reviews.json` (authoritative) | Records written with `review:record` | Every finding has a page heading, impact, and fix; rendered-page inspection, the factual review (`kind: factual`: argument and sources hold up, technical statements are correct, versions and dates are still valid), the audience review (`kind: audience`, defined in [review and verification](review.md#audience-review)), and the image-rights audit are recorded |
@@ -78,8 +78,8 @@ theme. The collaboration voice defines plain output and artifact-format boundari
 | --- | --- | --- |
 | create | CHU² briefs → LAYER shapes the story → PAREO designs → LOCK builds → MASKING inspects and reviews → CHU² delivers | Current source, rendered artifacts, and review evidence |
 | create --plan | CHU² briefs → LAYER outlines, with PAREO's visual suggestions when useful | Outline, time budget, assumptions, missing sources |
-| brainstorm | CHU² reads the context, lays out distinct angles with the user, and tests each premise → user chooses → CHU² drafts the brief | Confirmed `brief.md`, or the shortlisted angles kept in the conversation; no outline or slides; existing reviews become stale when `brief.md` changes |
-| cfp | CHU² reads the brief and project memory, then gets the call's form → LAYER drafts each field within its limit → CHU² checks the answers against the brief → user confirms | Confirmed `proposals/<slug>.md` and each field's length against its limit; nothing is submitted; existing reviews stay current |
+| brainstorm | CHU² reads the context, lays out distinct angles with the user, and tests each premise → user chooses → CHU² drafts the brief | Confirmed `brief.md`, or the shortlisted angles kept in the conversation (without a deck, the chosen angle stays in the conversation for `cfp`); no outline or slides; existing reviews become stale when `brief.md` changes |
+| cfp | CHU² reads the brief and project memory in a deck, or in a pitch directory the conversation and any earlier proposal the user names, then gets the call's form → LAYER drafts each field within its limit → CHU² checks the answers against what the draft is based on → user confirms | Confirmed `proposals/<slug>.md` in a deck or `<talk>.md` in a pitch directory, and each field's length against its limit; nothing is submitted; existing reviews stay current |
 | outline | CHU² clarifies the brief with the user, reading the accepted proposal if there is one → LAYER drafts, accounting for the proposal's commitments, and iterates the outline, with PAREO's visual suggestions when useful → user confirms | Confirmed `outline.md` (and `brief.md` if changed); no rendered slides; existing reviews become stale |
 | revise | CHU² scopes the feedback → relevant writing/design pass → LOCK updates → MASKING rechecks | Requested changes, `outline.md` and the section markers updated when a section changed, with the later sections' cumulative times and marker times recalculated and any affected Commitments entry updated, and a review of the latest render |
 | review | MASKING leads, consulting LAYER/PAREO criteria as needed | Findings and review status; editable source stays unchanged |
@@ -118,13 +118,13 @@ Read the supplied brief, outline, material, and existing deck before asking
 questions. Identify audience/prior knowledge, central takeaway, angle, the
 brief's Occasion block (event, date, venue constraints, talk time and question
 time kept apart), slide language, speaking language, and required template.
-A brief in a proposal directory has no Occasion block: the occasion belongs to
-the appearance, so it is added once the deck exists. A brief written before
+Briefs live in decks; a pitch directory has none, and the deck's brief gains its
+Occasion block when the deck is created. A brief written before
 these fields existed is read as it is; do not add the fields unasked.
 Ask only for consequential missing information. State low-risk assumptions and
 continue. A supplied topic or outline is enough to start a draft.
 
-When more than one deck or proposal directory could be the target (several are
+When more than one deck or pitch directory could be the target (several are
 in reach, or the request names none and none is active), ask which one before
 reading or writing it; do not guess.
 
@@ -149,13 +149,14 @@ another approval for each reversible step. `outline` differs from `--plan`: it
 is a back-and-forth discussion that writes `outline.md` only after the user
 confirms, while `--plan` produces one outline and stops. `brainstorm` comes
 before both: it settles the topic, angle, and takeaway in conversation and
-writes only `brief.md`, after the user confirms. `cfp` answers one call's own form
-from the brief and writes the confirmed answers to `proposals/<slug>.md`; it
-never submits the form. Once a proposal is accepted, `outline` reads it and its
+writes only `brief.md` in a deck, after the user confirms. `cfp` answers one call's own form
+from the brief (in a pitch directory, from the conversation or an earlier proposal)
+and writes the confirmed answers to `proposals/<slug>.md` in a deck or `<talk>.md`
+in a pitch directory; it never submits the form. Once a proposal is accepted, `outline` reads it and its
 Commitments section accounts for each promise (kept, narrowed, or dropped); `cfp`
-never writes the outline. `brainstorm` and `cfp` also run in a proposal directory,
-which needs no deck kit (see
-[talk directories and proposal directories](#talk-directories-and-proposal-directories)).
+never writes the outline. `cfp` also writes in a pitch directory, which needs no deck kit; without a deck,
+`brainstorm` keeps its result in the conversation (see
+[talk directories and pitch directories](#talk-directories-and-pitch-directories)).
 
 ## Authoring
 
@@ -287,35 +288,44 @@ about. Run `init` straight into that location and keep planning notes in a
 `planning/` folder inside the project. Generated output (`dist/`, PDF) is not
 committed. Committing and pushing remain the user's decision.
 
-### Talk directories and proposal directories
+### Talk directories and pitch directories
 
-A talk can have two kinds of directory, and a proposal does not need the first:
+A talk has a deck; a call for proposals has a pitch directory, and pitching does
+not need the deck:
 
 ```text
 <deck repo>/
-  pitches/<topic>/                   proposal directory: no kit
-    brief.md                         the talk itself; later calls start from it
-    proposals/
-      <conference>-<year>.md         one call's form, answered as submitted
+  pitches/<YYYY-MM>-<event>/         pitch directory: one call, no kit, no brief
+    <talk>.md                        one talk's form, answered as submitted
+    <another-talk>.md
   decks/<YYYY-MM>-<topic>/source/    one deck per appearance (a full RAS project)
-    brief.md                         copied from the proposal directory
-    proposals/<conference>-<year>.md only the accepted proposal
+    brief.md                         drafted from the accepted proposal
+    proposals/<conference>-<year>.md only the accepted proposal, copied in
     outline.md  slides.md  sources.md ...
 ```
 
-- A proposal directory holds only `brief.md` and `proposals/`. `brainstorm` and
-  `cfp` write there without `init`; `outline` and `create` need a deck. Name it
-  after the topic, without a date: one talk is often submitted for several years.
-  It has no `.ras/memory.json`, so those operations read only the active profile.
-- Once a proposal is accepted, `init` a new deck, replace the example `brief.md`
-  with the proposal directory's, copy only the accepted proposal into the deck's
-  `proposals/`, and add the Occasion block to the brief. The deck must stand on
-  its own, so copy rather than refer to files outside it. The two briefs will
-  drift on purpose: the deck's is the contract for this appearance, the proposal
-  directory's is the starting point for the next call. Before the next call,
-  compare it with the brief of the latest deck.
+- A pitch directory belongs to one event (one call for proposals) and holds one
+  proposal file per talk, named after the talk. It has no `brief.md`, no
+  `proposals/` and no `.ras/memory.json`. `cfp` writes there without `init` and
+  reads only the active profile; `outline` and `create` need a deck. Name it
+  `<YYYY-MM>-<event>`, with the month of the event; if `pitches/` already holds
+  event directories, follow their naming. `Deadline`, `Status` and `Submitted`
+  stay in each proposal file, because two talks at the same event can have
+  different outcomes.
+- A second talk for the same event goes in the same directory. `cfp` may read the
+  earlier file for the form's structure once the user confirms it is the same
+  form, track and limits, but the answers are drafted anew.
+- Once a proposal is accepted, `init` a new deck, copy the accepted proposal file
+  into the deck's `proposals/<conference>-<year>.md`, and draft the deck's
+  `brief.md` from it (topic, audience, takeaway, and the Occasion block, with the
+  talk time and question time kept apart). The user confirms the brief before it
+  replaces the example brief. The deck must stand on its own, so copy rather than
+  refer to files outside it, and leave the pitch directory unchanged.
+- Pitching the same talk to another event: copy the earlier proposal file into the
+  new event's directory and rewrite it for that call. Do not refer to a file in
+  another directory.
 - A talk with no call for proposals (an invitation, an internal talk) has no
-  proposal directory: `init` the deck directly.
+  pitch directory: `init` the deck directly.
 - Giving the same talk again: `init` a new deck, copy the previous deck's `brief.md`
   and `outline.md` as the starting point, and add `- Derived from: <the previous deck's directory>`
   to the brief. Do not refer to another deck's files.

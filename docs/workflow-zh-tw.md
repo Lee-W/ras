@@ -40,8 +40,8 @@ RAS 是 **RAISE A SLIDE**，目標是為特定講者、觀眾與場合製作簡�
 
 | 角色 | 擁有的檔案 | 交付物 | 完成判準 |
 | --- | --- | --- | --- |
-| 🎧 CHU² | `brief.md` | brief | 聽眾、一句核心訊息，以及（deck 裡的 brief）Occasion 區塊（活動、日期、場地限制、講話時間、問答時間）都已寫明 |
-| 🎤 LAYER | `outline.md`、`sources.md`、`blog/index.md`、`proposals/` | 依 [outline 樣板](../templates/outline.md)寫成的 outline（以節組織，每節有時間預算與頁標題清單）；交給 LOCK 寫進 `slides.md` 的投影片文字與備註；來源條目；`blog` 操作時為文章草稿；`cfp` 操作時為每場徵稿一份投稿檔 | 每頁只有一個目的；每個主張與圖片都能追到來源條目 |
+| 🎧 CHU² | `brief.md` | brief | 聽眾、一句核心訊息，以及 Occasion 區塊（活動、日期、場地限制、講話時間、問答時間）都已寫明 |
+| 🎤 LAYER | `outline.md`、`sources.md`、`blog/index.md`、投稿檔（deck 裡是 `proposals/`，投稿目錄裡是 `<talk>.md`） | 依 [outline 樣板](../templates/outline.md)寫成的 outline（以節組織，每節有時間預算與頁標題清單）；交給 LOCK 寫進 `slides.md` 的投影片文字與備註；來源條目；`blog` 操作時為文章草稿；`cfp` 操作時為每場徵稿、每個 talk 一份投稿檔 | 每頁只有一個目的；每個主張與圖片都能追到來源條目 |
 | 🎹 PAREO | `theme.css` | `theme.css` 的變更；每頁的版面決策，投影片寫出來之前由 LAYER 寫進 `outline.md`，之後由該頁的 `_class` 承載；圖片條目，由 LAYER 寫進 `sources.md` | 版面決策在渲染前就寫下來，LOCK 與 MASKING 可以拿渲染結果對照 |
 | 🎸 LOCK | `slides.md`、建置產物（`dist/`、`.ras/` 的建置與檢查檔） | 來源雜湊、報告路徑，以及實際執行過的指令與結果 | 用回報的指令能從來源建置出這份簡報 |
 | 🥁 MASKING | `review.md`（可選的人讀筆記）、`.ras/reviews.json`（權威） | 以 `review:record` 寫入的紀錄 | 每個問題都有頁面標題、影響與修正方式；渲染後檢查、事實審閱（`kind: factual`：論證與來源是否成立、技術陳述是否正確、版本與日期是否仍有效）、觀眾審閱（`kind: audience`，定義見[審閱與驗證](review-zh-tw.md#觀眾審閱)）與圖片權利稽核都有紀錄 |
@@ -96,8 +96,8 @@ flowchart TD
 | --- | --- | --- |
 | `create` | CHU² 釐清需求 → LAYER 敘事 → PAREO 設計 → LOCK 建置 → MASKING 看圖並審閱 → CHU² 交付 | 最新來源、產出與審閱證據 |
 | `create --plan` | CHU² 釐清需求 → LAYER 大綱，必要時加入 PAREO 的視覺建議 | 大綱、時間預算、假設與待補來源 |
-| `brainstorm` | CHU² 讀既有脈絡，和使用者攤開幾個不同角度並檢驗前提 → 使用者選定 → CHU² 整理 brief | 確認過的 `brief.md`，或留在對話中的候選角度；不寫 outline、不做投影片；`brief.md` 有變動時既有審閱會變成 stale |
-| `cfp` | CHU² 讀 brief 與專案記憶，再取得這場徵稿的表單 → LAYER 依限制逐欄起草 → CHU² 對照 brief 檢查 → 使用者確認 | 確認過的 `proposals/<slug>.md` 與每欄長度對照上限；不送出表單；既有審閱維持有效 |
+| `brainstorm` | CHU² 讀既有脈絡，和使用者攤開幾個不同角度並檢驗前提 → 使用者選定 → CHU² 整理 brief | 確認過的 `brief.md`，或留在對話中的候選角度（沒有 deck 時，選定的角度留在對話中交給 `cfp`）；不寫 outline、不做投影片；`brief.md` 有變動時既有審閱會變成 stale |
+| `cfp` | CHU² 在 deck 裡讀 brief 與專案記憶，在投稿目錄裡讀對話與使用者指名的前一份投稿，再取得這場徵稿的表單 → LAYER 依限制逐欄起草 → CHU² 對照起草依據檢查 → 使用者確認 | 確認過的投稿檔（deck 裡是 `proposals/<slug>.md`，投稿目錄裡是 `<talk>.md`）與每欄長度對照上限；不送出表單；既有審閱維持有效 |
 | `outline` | CHU² 與使用者釐清 brief，有 accepted 的 proposal 就一併讀取 → LAYER 草擬並迭代 outline、交代 proposal 的承諾，必要時加入 PAREO 的視覺建議 → 使用者確認 | 確認過的 `outline.md`（brief 有變動時含 `brief.md`）；不渲染投影片；既有審閱會變成 stale |
 | `revise` | CHU² 確認回饋範圍 → 相關寫作／設計工作 → LOCK 更新 → MASKING 複查 | 完成指定修改；改到節時 `outline.md` 與節標記也已更新，後面各節的累計與標記時間一併重算，受影響的 Commitments 條目也已更新；並檢查最新畫面 |
 | `review` | MASKING 主導，按需要參照 LAYER／PAREO 的準則 | 提出問題與審閱狀態，保留可編輯來源原樣 |
@@ -123,7 +123,7 @@ flowchart TD
 
 先讀取已有的需求、大綱、素材與簡報，再詢問會影響結果的缺漏。
 確認觀眾與先備知識、核心訊息、角度、brief 的 Occasion 區塊（活動、日期、場地限制，講話時間與問答時間分開寫）、投影片語言、口說語言及指定範本。
-投稿目錄裡的 brief 沒有 Occasion 區塊：場合屬於某一次上台，簡報建立之後才補。
+brief 只存在簡報裡；投稿目錄沒有 brief，簡報建立時，簡報的 brief 才補上 Occasion 區塊。
 這些欄位出現之前寫成的 brief 照原樣讀取，不要未經要求就補欄位。
 低風險假設可以明確說明後繼續；只有主題或大綱也足以開始草稿。
 
@@ -142,10 +142,10 @@ outline 以節組織：每節有短識別、標題與時間預算，底下以標
 `--plan` 交付符合樣板格式的大綱後停止。
 使用者要求製作投影片時，持續完成撰寫、繪製、檢查與修正，不必為每個可還原步驟重複詢問。
 `outline` 與 `--plan` 不同：`outline` 是來回討論，使用者確認後才寫入 `outline.md`；`--plan` 則是一次產出大綱後就停止。
-`brainstorm` 在兩者之前：在對話中定下題目、角度與核心訊息，使用者確認後只寫入 `brief.md`。
-`cfp` 依某一場徵稿的表單、從 brief 作答，使用者確認後寫入 `proposals/<slug>.md`；不會替使用者送出表單。
+`brainstorm` 在兩者之前：在對話中定下題目、角度與核心訊息，使用者確認後只在 deck 裡寫入 `brief.md`。
+`cfp` 依某一場徵稿的表單、從 brief 作答（在投稿目錄裡，則從對話或前一份投稿作答），使用者確認後，在 deck 裡寫入 `proposals/<slug>.md`，在投稿目錄裡寫入 `<talk>.md`；不會替使用者送出表單。
 投稿錄取之後，`outline` 讀取那份 proposal，並在 Commitments 段逐條交代承諾（維持、縮小或放棄）；`cfp` 不寫 outline。
-`brainstorm` 與 `cfp` 也可以在投稿目錄執行，不需要簡報工具組（見[簡報目錄與投稿目錄](#簡報目錄與投稿目錄)）。
+`cfp` 也在投稿目錄寫檔，不需要簡報工具組；沒有 deck 時，`brainstorm` 把結果留在對話中（見[簡報目錄與投稿目錄](#簡報目錄與投稿目錄)）。
 
 ## 撰寫原則
 
@@ -231,27 +231,30 @@ node /path/to/ras/scripts/ras.mjs upgrade ./my-talk --yes    # 實際寫入
 
 ### 簡報目錄與投稿目錄
 
-一場演講可以有兩種目錄，而投稿不需要第一種：
+一場演講有簡報；一場徵稿有投稿目錄，投稿不需要簡報：
 
 ```text
 <deck repo>/
-  pitches/<topic>/                   投稿目錄：沒有工具組
-    brief.md                         演講本身；之後再投稿都從這裡改
-    proposals/
-      <conference>-<year>.md         一場徵稿，照表單原樣作答
+  pitches/<YYYY-MM>-<event>/         投稿目錄：一場徵稿，沒有工具組、沒有 brief
+    <talk>.md                        一個 talk 一份投稿檔，照表單原樣作答
+    <another-talk>.md
   decks/<YYYY-MM>-<topic>/source/    一次上台一個簡報（完整的 RAS 專案）
-    brief.md                         從投稿目錄複製
-    proposals/<conference>-<year>.md 只放錄取的那一份
+    brief.md                         由錄取的投稿檔起草
+    proposals/<conference>-<year>.md 只放錄取的那一份，複製進來
     outline.md  slides.md  sources.md ...
 ```
 
-- 投稿目錄只放 `brief.md` 與 `proposals/`。`brainstorm` 與 `cfp` 在那裡寫檔，不需要 `init`；
-  `outline` 與 `create` 需要簡報目錄。以題目命名、不帶日期：同一場演講常常跨好幾年投稿。
-  投稿目錄沒有 `.ras/memory.json`，這些操作在那裡只讀目前的 profile。
-- 投稿錄取之後，`init` 一個新的簡報目錄，用投稿目錄的 `brief.md` 換掉範例 brief，
-  只把錄取的那份 proposal 複製進簡報的 `proposals/`，並在 brief 補上 Occasion 區塊。
-  簡報必須自足，所以用複製、不引用外部檔案。兩份 brief 會刻意分岔：簡報裡的是這一次上台的準則，
-  投稿目錄裡的是下一次投稿的起點；下一次投稿前，先和最近一次簡報的 brief 比對。
+- 投稿目錄屬於一場活動（一次徵稿），每個 talk 一份投稿檔，以 talk 命名。裡面沒有 `brief.md`、沒有 `proposals/`、
+  也沒有 `.ras/memory.json`。`cfp` 在那裡寫檔，不需要 `init`，只讀目前的 profile；
+  `outline` 與 `create` 需要簡報目錄。命名為 `<YYYY-MM>-<event>`，月份取活動舉辦的月份；
+  `pitches/` 裡已有其他活動目錄時，照它們的命名。`Deadline`、`Status`、`Submitted` 留在每份投稿檔內，
+  因為同一場活動的兩個 talk 可能有不同的結果。
+- 同一場活動的第二個 talk 放進同一個目錄。使用者確認是同一張表單、同一個議程軌、限制沒變後，
+  `cfp` 可以讀前一份檔取表單結構，但答案要重新起草。
+- 投稿錄取之後，`init` 一個新的簡報目錄，把錄取的那份投稿檔複製進簡報的 `proposals/<conference>-<year>.md`，
+  並從它起草簡報的 `brief.md`（題目、聽眾、核心訊息，以及 Occasion 區塊；講話時間與問答時間分開寫）。
+  使用者確認後，才換掉範例 brief。簡報必須自足，所以用複製、不引用外部檔案，投稿目錄維持原樣。
+- 同一個 talk 投另一場活動：把前一份投稿檔複製到新活動的目錄，再依那場徵稿改寫。不引用其他目錄的檔案。
 - 沒有徵稿的場次（受邀、內部分享）沒有投稿目錄：直接 `init` 簡報。
 - 同一場演講再講一次：`init` 新的簡報目錄，從上一次簡報複製 `brief.md` 與 `outline.md` 當起點，
   並在 brief 加一行 `- Derived from: <上一次簡報的目錄>`。不引用其他簡報的檔案。
