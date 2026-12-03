@@ -1,3 +1,9 @@
+## v0.18.1 (2026-12-03)
+
+### Fix
+
+- give each event its own proposal directory
+
 ## v0.18.0 (2026-12-03)
 
 ### Feat
