@@ -35,7 +35,7 @@ test('portable prompts expand the selected workflow without requiring a vendor',
     brainstorm: ['references/workflow.md', 'references/memory.md', 'templates/brief.md', role('chu2')],
     cfp: ['references/workflow.md', 'references/memory.md', role('chu2'), role('layer')],
     outline: ['references/workflow.md', 'templates/outline.md', role('chu2'), role('layer')],
-    revise: ['references/workflow.md', 'references/marp.md', 'references/review.md', 'references/image-rights.md', 'references/memory.md', ...allRoles],
+    revise: ['references/workflow.md', 'templates/outline.md', 'references/marp.md', 'references/review.md', 'references/image-rights.md', 'references/memory.md', ...allRoles],
     review: ['references/workflow.md', 'references/review.md', 'references/image-rights.md', role('masking'), role('lock')],
     export: ['references/workflow.md', 'references/marp.md', 'references/review.md', 'references/image-rights.md', role('lock'), role('masking')],
   };

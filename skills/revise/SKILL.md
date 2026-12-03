@@ -14,6 +14,8 @@ description: 依內容、節奏或視覺回饋修改既有的 Marp 投影片與�
 動手前與修改時都依[撰寫原則](../../references/workflow.md#authoring)。
 
 修改可編輯的原始檔與主題。當範圍或事實主張改變時，讓 brief 與來源紀錄保持正確。
+改到節（加節、刪節、改節名、改預算、把頁移進或移出 `backup`）時，同步更新 `outline.md` 與該節首頁的節標記（格式見 [outline 樣板](../../templates/outline.md)）；只改頁內文字不必。
+回寫 `outline.md` 前先經使用者確認，檔案仍由 LAYER 寫；舊格式的 outline（一頁一筆、沒有節識別）不轉換，使用者要求時才轉。
 新增、變更、裁切或移動圖片，或發佈／使用情境改變時，依[圖片權利與出處標示](../../references/image-rights.md)重新檢查。
 迭代期間重新建置並檢查受影響的頁面；
 交付更新後的成品前，要完成最終的[審查](../../references/review.md)。
