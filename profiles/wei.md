@@ -285,3 +285,15 @@ stayed a stored preference that nothing checked. He asked for the lesson to go
 into RAS itself; the shared rules are now the Authoring section of
 [the workflow](../references/workflow.md#authoring) and the audience review in
 [review and verification](../references/review.md#audience-review).
+
+## Explicit preferences (2026-12-06)
+
+- **Speaker bio lives in one place.** The living copy of the bio, display name
+  and links is `pitches/_profile.md` in the ras-decks repo. Start from it for
+  any proposal form; the `_profile.md` inside an event directory is the version
+  sent to that event.
+
+## Explicit preferences (2026-12-10)
+
+- **Use complete role titles on bio and contact slides.** When listing these
+  affiliations, use `Apache Airflow PMC member` and `commitizen-tools maintainer`.

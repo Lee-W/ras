@@ -65,6 +65,10 @@ Inspect every final page as an image or in the browser; a contact sheet can guid
 which pages need a closer look. Check hierarchy, whitespace, image crop, contrast,
 wrapping, readable code/tables, diagrams and connectors, credits, consistent chrome,
 and reveal sequences. Test slide navigation and presenter notes separately.
+When a screenshot is evidence, check whether the audience can read the exact
+result, state, or choice the speaker points to. If the interface is too dense,
+crop to the relevant area or keep the screenshot alongside a readable, labeled
+excerpt or summary.
 
 After changes, inspect the new rendering. During iteration, inspect affected
 pages; before final delivery, cover the complete latest deck. Record the source

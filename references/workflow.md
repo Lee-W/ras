@@ -168,6 +168,10 @@ never writes the outline. `cfp` also writes in a pitch directory, which needs no
   term appears, one plain line on the slide says what it is.
 - A new topic starts with why it comes up now.
 - A title says what the page shows.
+- Give a slide that carries a key distinction enough visual weight. Show the
+  concrete difference in the slide body when the title alone leaves it implicit.
+- Keep a highlighted number and its scope together. The audience should be able
+  to see what it measures and which part of the example it covers.
 - Every visible line carries information. Never put the deck's own bookkeeping
   on a slide: page or item counts, "N things" framing, teasers, or labels about
   the deck or about the author's confidence. A section page has a subtitle only
