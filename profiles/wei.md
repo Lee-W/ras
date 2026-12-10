@@ -332,8 +332,10 @@ each confirmed in the retro on 2026-12-10:
   added. Capture logged out, and keep the text untouched.
 - **Memes and anime images are never full bleed, and each carries a credit
   line.** The line sits under the image in the form `© 權利人｜出自《作品名》`
-  (「所有梗圖應該要標記版權，所以不能滿版」). Images from the same work use the
-  same line, character for character (「每一張 mygo 都是一樣的，要寫清楚」). This
+  (「所有梗圖應該要標記版權，所以不能滿版」). Images from the same work write the
+  rights holder and the work's title the same way (「每一張 mygo 都是一樣的，要寫清楚」);
+  when the episode is known, add it to that image's line (for example `第 5 話`).
+  Do not remove an episode to make lines match, and do not guess one. This
   supersedes the "full reaction images are also common" observation under
   Visual direction for new decks.
 - **Term wording in a talk given mainly in Taiwanese Mandarin** (this applies
@@ -350,3 +352,5 @@ each confirmed in the retro on 2026-12-10:
   keyword-argument names apart from plain text; keyword-and-string-only
   colouring drew 「python 語法的 highlight」 as a complaint.
 - **Name the language 臺灣華語, and avoid the word 中文.** In Mandarin text as well as English, slides, notes and conversation say 臺灣華語 (「應該是說臺灣華語，避免用到中文這個詞」). A quotation from someone else keeps its own wording.
+- **A review of a proposal or draft leads with the few changes that block submission.** Give at most five, each with the exact replacement text. Offer the fuller review only after that, and ask how much time is left before writing a long one (of a full layered review plus a checklist page, on 2026-12-10: 「太多了，我只剩下10分鐘」).
+- **A talk title for a Python conference uses a situation developers would describe themselves.** An incident or a line of code works (「my ai agent just drop the table 之類的」, submitted as "My AI agent just dropped the table (almost)"); a customer-service or business scene does not (of "support ticket": 「it doesn't feel like pycon」).
