@@ -66,6 +66,10 @@ For other scripts or custom branding, supply fonts and their licences under
 `assets/`, declare them in `theme.css`, and inspect the actual rendering.
 Use local resources for presentation-critical media and fonts. HTTP links to
 sources are fine; remote render-time resources are caught by the offline check.
+Emoji stay Unicode text drawn by the system font, in slide text and in code;
+the build turns off Marp's twemoji images, which would load from a CDN.
+The check also warns, without failing, when a page title listed in `outline.md`
+matches no H1 title in `slides.md`.
 
 The first version builds HTML, PDF, notes, and PNG previews. It does not promise
 editable PowerPoint output or generic lossless HTML-to-Marp conversion.
