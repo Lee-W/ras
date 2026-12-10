@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import { Marp } from '@marp-team/marp-core';
 import puppeteer from 'puppeteer';
 import { diagramFonts } from './fonts.mjs';
-import { boxPlugin } from './marp-engine.mjs';
+import { boxPlugin, emojiOptions } from './marp-engine.mjs';
 
 const require = createRequire(import.meta.url);
 export const engineFile = fileURLToPath(new URL('./marp-engine.mjs', import.meta.url));
@@ -34,14 +34,14 @@ export async function marp(args, cwd) {
 }
 
 export function render(markdown, theme) {
-  const engine = new Marp({ html: true }).use(boxPlugin);
+  const engine = new Marp({ html: true, emoji: emojiOptions }).use(boxPlugin);
   engine.themeSet.add(theme);
   const result = engine.render(markdown, { htmlAsArray: true });
   return { ...result, count: result.html.length };
 }
 
 export async function compileDiagrams(source, root, dist) {
-  const engine = new Marp({ html: true });
+  const engine = new Marp({ html: true, emoji: emojiOptions });
   const tokens = engine.markdown.parse(source, {});
   const diagrams = tokens.filter(token => token.type === 'fence' && token.info.trim() === 'mermaid');
   if (!diagrams.length) return source;

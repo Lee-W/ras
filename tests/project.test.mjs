@@ -404,3 +404,20 @@ test('the Marp CLI engine file applies the same box plugin as render()', async t
     assert.ok(cli.includes(code), 'CLI output must contain the same code HTML as render()');
   }
 });
+
+test('emoji stay Unicode text in render() and in the Marp CLI engine, never remote images', async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'ras-emoji-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const theme = await readFile(path.join(pluginRoot, 'templates/theme.css'), 'utf8');
+  const source = boxDeck('# Done ✅ :smile:\n\n```python\nprint("ok")  # ✅\n```');
+  const html = render(source, theme).html.join('\n');
+  assert.ok(html.includes('✅'));
+  assert.doesNotMatch(html, /twemoji|<img/i);
+  await writeFile(path.join(root, 'slides.md'), source);
+  await writeFile(path.join(root, 'theme.css'), theme);
+  const { marp } = await import('../scripts/project.mjs');
+  await marp(['slides.md', '--no-config', '--html', '--theme-set', 'theme.css', '--output', 'index.html'], root);
+  const cli = await readFile(path.join(root, 'index.html'), 'utf8');
+  assert.ok(cli.includes('✅'));
+  assert.doesNotMatch(cli, /twemoji|https?:\/\/cdn/i);
+});

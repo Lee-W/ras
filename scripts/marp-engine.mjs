@@ -156,5 +156,14 @@ export function boxPlugin(md) {
   };
 }
 
+// Emoji stay Unicode text drawn by the system font. Marp Core's default turns them
+// into twemoji images fetched from a CDN, which check rejects as remote resources.
+export const emojiOptions = { shortcode: false, unicode: false };
+
 // Functional engine for `marp --engine`: Marp CLI passes its prepared Marp Core.
-export default ({ marp }) => marp.use(boxPlugin);
+export default ({ marp }) => class extends marp.constructor {
+  constructor(options = {}) {
+    super({ ...options, emoji: emojiOptions });
+    this.use(boxPlugin);
+  }
+};
