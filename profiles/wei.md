@@ -340,8 +340,10 @@ each confirmed in the retro on 2026-12-10:
   Visual direction for new decks.
 - **Term wording in a talk given mainly in Taiwanese Mandarin** (this applies
   only to those talks). The first time a term appears, write it as
-  `English（臺灣華語譯名）`, for example `asset（資源）`; after that use the Mandarin word
-  (「用資源這個詞吧」). `Dag` is never translated or glossed (「Dag 就是 Dag」). A
+  `臺灣華語譯名（English）`, with the Mandarin term first and the English in
+  parentheses, for example `整合套件（provider）` or `資源（asset）`; after that
+  use the Mandarin word (「用資源這個詞吧」). The speaker corrected this on
+  2026-12-10; it was first recorded in the opposite order. `Dag` is never translated or glossed (「Dag 就是 Dag」). A
   run is `Dag 執行` (「run 原則上我們都使用 Dag 執行」). An everyday word that
   Mandarin already has does not stay in English (「use case 這個英文不用」).
 - **A code slide holds only the lines the point needs.** No import the audience
