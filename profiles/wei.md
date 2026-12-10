@@ -316,3 +316,6 @@ Stated while revising the PyCon mini Tokyo 2026 Airflow deck (2026-12-08 to
   agent gets instead of the Toolset code (「有更容易理解的 Toolset 嗎」); a risk
   told as a story with a visible consequence (「要一個大家輕鬆能懂的實例，甚至在
   發生後可以有一個後果」).
+- **Body text is at least 28px.** New decks get this by default
+  (`minTextSize: 28`). An older deck whose `ras.config.json` pins
+  `minTextSize: 24` should be raised to 28 before revising it.
