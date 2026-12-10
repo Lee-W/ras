@@ -297,3 +297,22 @@ into RAS itself; the shared rules are now the Authoring section of
 
 - **Use complete role titles on bio and contact slides.** When listing these
   affiliations, use `Apache Airflow PMC member` and `commitizen-tools maintainer`.
+
+Stated while revising the PyCon mini Tokyo 2026 Airflow deck (2026-12-08 to
+2026-12-10), confirmed for every talk in the retro:
+
+- **No final period on titles and big statement lines** (「其實大部分都不用句點」).
+  `?` and `!` stay. When a title is two sentences, a line break separates them
+  instead of a period.
+- **Emphasis on every item is no emphasis.** Highlight only the one or two
+  words the page is about; a list with every item in gold drew 「highlight 蠻糟的」.
+  Simple emoji (✅ ❌ 🤯) are welcome when they carry meaning (「像這種簡單的
+  emoji 都能幫助理解」), at most one idea per page. Small jokes on the page work:
+  an LGTM stamp, a full-page 🤯 after a consequence, ~~power~~ money.
+- **No small sublines under a diagram or code** (「下面字太小，我都不想看了」,
+  「下面小字需要嗎」). Put the point into the picture, or give it its own page.
+- **Explain an abstract term with a concrete example or picture, not API code.**
+  An example under "model call" and "tool call"; a ✅/❌ list of the tools the
+  agent gets instead of the Toolset code (「有更容易理解的 Toolset 嗎」); a risk
+  told as a story with a visible consequence (「要一個大家輕鬆能懂的實例，甚至在
+  發生後可以有一個後果」).
