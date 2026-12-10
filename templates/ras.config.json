@@ -1,5 +1,5 @@
 {
-  "minTextSize": 24,
+  "minTextSize": 28,
   "minCodeSize": 18,
   "minCreditSize": 14,
   "allowExportOnCheckFailure": false

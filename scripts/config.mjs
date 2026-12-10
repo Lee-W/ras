@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
-export const defaults = { minTextSize: 24, minCodeSize: 18, minCreditSize: 14, allowExportOnCheckFailure: false, profile: null };
+export const defaults = { minTextSize: 28, minCodeSize: 18, minCreditSize: 14, allowExportOnCheckFailure: false, profile: null };
 const booleanSettings = new Set(['allowExportOnCheckFailure']);
 // The speaker's profile file, read by the AI host; relative paths resolve from the deck.
 const pathSettings = new Set(['profile']);

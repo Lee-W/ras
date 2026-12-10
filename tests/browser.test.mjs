@@ -39,10 +39,10 @@ test('checks catch flex and grid content pushed past the content area of rendere
 .rows>div{display:grid;grid-template-columns:190px 1fr auto;gap:28px;align-items:center;padding-bottom:22px;border-bottom:1px solid #494657}
 .rows h2{font-size:56px;margin:0}
 .rows p{margin:0;font-size:30px;line-height:1.25}
-.rows p span{display:block;font-size:26px;line-height:1.25;margin-top:6px}
+.rows p span{display:block;font-size:28px;line-height:1.25;margin-top:6px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .pair>div{border:2px solid #494657;border-radius:14px;padding:32px 34px;display:flex;flex-direction:column;gap:16px}
-.pair p{margin:0;font-size:26px;line-height:1.35}
+.pair p{margin:0;font-size:28px;line-height:1.35}
 `);
   const row = word => `<div><h2>${word}</h2><p>A proposal title<span>One line that explains what this proposal could enable for people who run it.</span></p><p>Draft</p></div>`;
   const code = ['budget(', ...Array.from({ length: 8 }, (_, line) => `    limit_${line}=${line},`), ')'].join('\n');

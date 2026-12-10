@@ -86,7 +86,7 @@ test('export rejects a truncated PDF before publishing verification.json', async
 
 async function makeFailingDeck(t, allow) {
   const deck = await makeDeck(t);
-  // A 10px paragraph sits below the 24px body-text threshold, so check must fail.
+  // A 10px paragraph sits below the 28px body-text threshold, so check must fail.
   await writeFile(path.join(deck, 'slides.md'), '---\nmarp: true\ntheme: ras\n---\n# First beat\n\n<p style="font-size:10px">Too small to read</p>\n');
   if (allow !== undefined) await writeFile(path.join(deck, 'ras.config.json'), JSON.stringify({ allowExportOnCheckFailure: allow }));
   return deck;
