@@ -15,6 +15,7 @@ import { prepareFonts } from './fonts.mjs';
 import { runMain } from './cli.mjs';
 import { probeSlide } from './probe.mjs';
 import { field, kinds, reviewState } from './review.mjs';
+import { missingOutlineTitles } from './outline.mjs';
 
 export async function build(root = process.cwd()) {
   root = path.resolve(root);
@@ -99,6 +100,12 @@ export async function check(root = process.cwd(), { tolerateFailure = false } = 
   const reviews = await reviewState(built.root, built.sourceHash);
   Object.assign(report, { contextHash: reviews.contextHash, ...Object.fromEntries(kinds.map(kind => [field(kind), reviews[field(kind)]])) });
   await writeFile(path.join(built.root, '.ras', 'check.json'), JSON.stringify(report, null, 2) + '\n');
+  // Outline titles that no slide carries are a warning only; check still passes.
+  if (existsSync(path.join(built.root, 'outline.md'))) {
+    for (const title of missingOutlineTitles(await readFile(path.join(built.root, 'outline.md'), 'utf8'), await readFile(path.join(built.root, 'slides.md'), 'utf8'))) {
+      console.warn(`Warning: outline.md page "${title}" matches no slide title in slides.md`);
+    }
+  }
   for (const problem of report.problems) console.error(problem);
   for (const page of report.pages) for (const problem of page.problems) console.error(`Slide ${page.page}: ${problem}`);
   if (!report.passed && !tolerateFailure) throw new Error('Verification failed. See .ras/check.json');

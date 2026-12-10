@@ -50,9 +50,9 @@ none; this example talk was not accepted from a proposal
 
 - purpose: Name the talk and make the audience choose what they would want to remember.
 - pages:
-  - "Plan a talk around one takeaway." (title; let the question carry the opening)
-  - "What should they remember?" (statement; one sentence, large type, with a pause)
-  - "That answer goes into the brief." (statement)
+  - "Plan a talk around / one takeaway." (title; let the question carry the opening)
+  - "What should they / remember?" (statement; one sentence, large type, with a pause)
+  - "That answer goes / into the brief." (statement)
 
 ## build. Build the argument from the takeaway (2:30, cum. 3:30)
 
@@ -68,8 +68,8 @@ none; this example talk was not accepted from a proposal
 
 - purpose: Return to the opening question and hand the audience the first step.
 - pages:
-  - "Pause before the closing question." (statement; demonstrate the pause)
-  - "What will they remember?" (closing)
+  - "Pause before / the closing question." (statement; demonstrate the pause)
+  - "What will they / remember?" (closing)
 
 ## Cuts if long
 

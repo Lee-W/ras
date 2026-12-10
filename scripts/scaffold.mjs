@@ -9,7 +9,7 @@ import { pluginRoot } from './plugin-root.mjs';
 // import closure of the entry points the deck's npm scripts run.
 export const deckScripts = [
   'deck.mjs', 'review.mjs', 'memory.mjs', 'blog.mjs', // entry points
-  'cli.mjs', 'config.mjs', 'hash.mjs', 'project.mjs', 'probe.mjs', 'fonts.mjs', 'marp-engine.mjs', 'state.mjs',
+  'cli.mjs', 'config.mjs', 'hash.mjs', 'project.mjs', 'probe.mjs', 'fonts.mjs', 'marp-engine.mjs', 'state.mjs', 'outline.mjs',
   'kit.css', // appended after theme.css at build time
 ];
 export const deckPackageScripts = ['build', 'check', 'export', 'preview', 'doctor', 'status', 'review:record', 'memory', 'blog'];
