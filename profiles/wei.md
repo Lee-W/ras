@@ -319,3 +319,34 @@ Stated while revising the PyCon mini Tokyo 2026 Airflow deck (2026-12-08 to
 - **Body text is at least 28px.** New decks get this by default
   (`minTextSize: 28`). An older deck whose `ras.config.json` pins
   `minTextSize: 24` should be raised to 28 before revising it.
+
+Stated while revising the TAIONE Airflow PR deck (2026-12-08 to 2026-12-10),
+each confirmed in the retro on 2026-12-10:
+
+- **Show what someone else wrote as a real screenshot.** A GitHub comment, a
+  mailing-list post or a blog paragraph goes on the slide as a capture of the
+  real page with the author's avatar and the date, not retyped into a quote
+  card (「能的話就截圖 github」,「當然也是應該截圖啊」,「截圖截不到大頭貼嗎」).
+  Mark the sentence that matters on the screenshot itself
+  (「直接 highlight 神清氣爽那段」), and record in `sources.md` that the mark was
+  added. Capture logged out, and keep the text untouched.
+- **Memes and anime images are never full bleed, and each carries a credit
+  line.** The line sits under the image in the form `© 權利人｜出自《作品名》`
+  (「所有梗圖應該要標記版權，所以不能滿版」). Images from the same work use the
+  same line, character for character (「每一張 mygo 都是一樣的，要寫清楚」). This
+  supersedes the "full reaction images are also common" observation under
+  Visual direction for new decks.
+- **Term wording in a talk given mainly in Taiwanese Mandarin** (this applies
+  only to those talks). The first time a term appears, write it as
+  `English（臺灣華語譯名）`, for example `asset（資源）`; after that use the Mandarin word
+  (「用資源這個詞吧」). `Dag` is never translated or glossed (「Dag 就是 Dag」). A
+  run is `Dag 執行` (「run 原則上我們都使用 Dag 執行」). An everyday word that
+  Mandarin already has does not stay in English (「use case 這個英文不用」).
+- **A code slide holds only the lines the point needs.** No import the audience
+  does not need to read (「顯然太多 import 了」) and no list comprehension where
+  a plain list reads faster. Mark one place per page, with a filled tint band
+  and not a thin outline (「這個 highlight 太糟」, then of the band:
+  「這個做法很好」). Syntax colouring has to tell class and function names and
+  keyword-argument names apart from plain text; keyword-and-string-only
+  colouring drew 「python 語法的 highlight」 as a complaint.
+- **Name the language 臺灣華語, and avoid the word 中文.** In Mandarin text as well as English, slides, notes and conversation say 臺灣華語 (「應該是說臺灣華語，避免用到中文這個詞」). A quotation from someone else keeps its own wording.

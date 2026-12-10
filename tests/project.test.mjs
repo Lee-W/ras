@@ -317,7 +317,7 @@ test('box fences frame an inline range, keep highlighting, and drop the markers'
   const result = render(boxDeck('```python box\nx = «f(a=1)» + 2\n```'), theme);
   const html = result.html[0];
   assert.match(html, /<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">/);
-  assert.match(html, /<mark class="box">f\(a=<span class="hljs-number">1<\/span>\)<\/mark>/);
+  assert.match(html, /<mark class="box"><span class="hljs-call">f<\/span>\(<span class="hljs-kwarg">a<\/span>=<span class="hljs-number">1<\/span>\)<\/mark>/);
   assert.match(html, /hljs-number">2</);
   assert.doesNotMatch(codeOf(html), /[«»]/);
   assert.equal(textOf(codeOf(html)), 'x = f(a=1) + 2\n');
@@ -348,7 +348,7 @@ test('a box across lines becomes a whole-line block box without adding lines', a
   const theme = await readFile(path.join(pluginRoot, 'templates/theme.css'), 'utf8');
   const code = codeOf(render(boxDeck('```python box\nimport os\nresult = «fetch(\n    url,\n    retries=3,\n)» + 1\nprint(result)\n```'), theme).html[0]);
   assertNested(code);
-  assert.match(code, /<span class="box-block"><span class="box-text">result = fetch\(\n    url,\n    retries=<span class="hljs-number">3<\/span>,\n\) \+ /);
+  assert.match(code, /<span class="box-block"><span class="box-text">result = <span class="hljs-call">fetch<\/span>\(\n    url,\n    <span class="hljs-kwarg">retries<\/span>=<span class="hljs-number">3<\/span>,\n\) \+ /);
   assert.equal(code.split('<span class="box-block">').length, 2);
   assert.doesNotMatch(code, /\n\n/, 'The block box must not create an empty line');
   assert.equal(textOf(code), 'import os\nresult = fetch(\n    url,\n    retries=3,\n) + 1\nprint(result)\n');
@@ -358,7 +358,7 @@ test('a box across lines becomes a whole-line block box without adding lines', a
 test('fences without the box word are rendered exactly as plain Marp renders them', async () => {
   const theme = await readFile(path.join(pluginRoot, 'templates/theme.css'), 'utf8');
   const { Marp } = await import('@marp-team/marp-core');
-  const source = boxDeck('```python\nx = «f(a=1)» + "»»"\n```\n\n```\n«plain»\n```\n\n```python boxed\ny = «1»\n```');
+  const source = boxDeck('```js\nx = «f(a=1)» + "»»"\n```\n\n```\n«plain»\n```\n\n```python boxed\ny = «1»\n```');
   const plain = new Marp({ html: true });
   plain.themeSet.add(theme);
   assert.deepEqual(render(source, theme).html, plain.render(source, { htmlAsArray: true }).html);
@@ -387,6 +387,26 @@ test('doubled markers are literal characters inside a box fence', async () => {
   assertNested(code);
   assert.equal(textOf(code), 'print("«x» y")\n');
   assert.match(code, /<mark class="box"><span class="hljs-string">y<\/span><\/mark>/);
+});
+
+test('python fences wrap called names and keyword arguments, but not strings or comments', async () => {
+  const theme = await readFile(path.join(pluginRoot, 'templates/theme.css'), 'utf8');
+  const code = codeOf(render(boxDeck('```python\nDAG(dag_id="x")  # f(a=1)\n```'), theme).html[0]);
+  assertNested(code);
+  assert.equal(textOf(code), 'DAG(dag_id="x")  # f(a=1)\n');
+  assert.match(code, /<span class="hljs-call">DAG<\/span>\(<span class="hljs-kwarg">dag_id<\/span>=/);
+  assert.match(code, /<span class="hljs-string">&quot;x&quot;<\/span>/);
+  assert.match(code, /<span class="hljs-comment"># f\(a=1\)<\/span>/);
+  assert.doesNotMatch(code, /hljs-(call|kwarg)">(f|a)</);
+});
+
+test('a python box fence is coloured and framed, and other languages are not given call spans', async () => {
+  const theme = await readFile(path.join(pluginRoot, 'templates/theme.css'), 'utf8');
+  const boxed = codeOf(render(boxDeck('```python box\n«DAG(dag_id="x")»\n```'), theme).html[0]);
+  assertNested(boxed);
+  assert.match(boxed, /<mark class="box"><span class="hljs-call">DAG<\/span>\(<span class="hljs-kwarg">dag_id<\/span>=/);
+  assert.equal(textOf(boxed), 'DAG(dag_id="x")\n');
+  assert.doesNotMatch(codeOf(render(boxDeck('```js\nf(a=1)\n```'), theme).html[0]), /hljs-(call|kwarg)/);
 });
 
 test('the Marp CLI engine file applies the same box plugin as render()', async t => {

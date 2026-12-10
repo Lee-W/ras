@@ -10,6 +10,7 @@ description: 依內容、節奏或視覺回饋修改既有的 Marp 投影片與�
 [Marp 慣例](../../references/marp.md)。讀 deck、brief 與要求的修改。
 目標 deck 不唯一時，依[共用工作流程的規則](../../references/workflow.md#inputs-and-decisions)先問。
 保留不相關的內容、揭露順序、備註與使用者自己的編輯。
+修改既有 deck 時，不要默認大幅刪頁或重寫；先保留原本的故事與份量，將修改限於使用者要求的範圍。若認為需要縮短，先列出建議刪減的內容和理由，等使用者確認後再刪。
 使用共用的修訂流程，並在每個啟用角色進場前先讀它的角色檔。
 動手前與修改時都依[撰寫原則](../../references/workflow.md#authoring)。
 
