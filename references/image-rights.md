@@ -36,6 +36,12 @@ For each asset, record:
   `verified` means the recorded evidence supports the stated use and its conditions;
   it is a review conclusion, not a legal guarantee.
 
+A time shown in a screenshot is in the time zone of the browser that captured it,
+not the source's. A date that goes on a slide comes from the source's UTC time,
+converted to the time zone the talk uses; `sources.md` records both the UTC time
+and the converted one. If a screenshot shows a date that differs from the slide's,
+recapture it or crop the time out.
+
 User-created originals can need no third-party credit; record that basis instead
 of adding a fictitious owner. AI-generated images still need a record of the tool,
 applicable terms, supplied reference assets, and any unresolved third-party rights.

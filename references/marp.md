@@ -28,7 +28,7 @@ title: My talk
 ## Themes and notes
 
 Available theme classes: `title`, `section`, `statement`, `image`, `code`,
-`compare`, and `closing`. A slide without a class is a heading plus body.
+`compare`, `closing`, and `meme` (see below). A slide without a class is a heading plus body.
 Use `_class` to keep a class on one slide. `class` persists to later slides.
 Themes are CSS files with `/* @theme ras */`; the project owns `theme.css`.
 
@@ -84,7 +84,39 @@ of silently rewriting them as part of a format conversion.
 When converting an existing deck, first check whether the active profile
 describes that deck's legacy format.
 
+## Meme and animation pages
+
+Put a meme, a reaction image or an animated image on a `meme` page, not on a
+full-bleed one: the picture is centred, capped in height and leaves a margin, and
+the credit line sits under it.
+
+```markdown
+<!-- _class: meme -->
+
+![](assets/example.gif)
+
+<p class="cr">© rights holder｜出自《Work title》</p>
+```
+
+- `.cr` is the credit line: small, muted text. It is checked against
+  `minCreditSize`, so it may be smaller than body text but not below that.
+  `.cr.pending` shows the credit in the accent colour while the rights holder is
+  still to be filled in.
+- The credit reads `© rights holder｜出自《Work title》`, and every page that uses
+  the same work carries the same line character for character.
+- `meme titled` keeps a heading above the picture. `meme tallimg` puts the
+  heading and credit on the left and a portrait picture on the right at near
+  full height.
+- Full-bleed pages are for the speaker's own photographs or images with granted
+  permission. Credit wording still follows [image rights and credits](image-rights.md).
+
 ## Highlighting code
+
+Python fences (`python` or `py`, with or without `box`) get two extra colours
+on top of Marp's own: the name being called or defined (`hljs-call`) and a
+keyword-argument name (`hljs-kwarg`), so `DAG(dag_id="x")` shows `DAG` and
+`dag_id` apart from plain text. Strings, comments and anything Marp already
+coloured are left alone, and no character changes.
 
 To frame the part of a code block that a slide teaches, add the word `box` to
 the fence and wrap the part in `«` and `»`:
@@ -105,8 +137,9 @@ Raw `<mark>` inside `<pre>` is no longer needed.
   that text, such as a whole call or one `retries=3`.
 - A range that crosses a line break becomes a block frame,
   `<span class="box-block">`, around whole lines, from the first line's start to
-  the last line's end. The block is drawn with an outline, which takes no space,
-  so no line of code moves when the frame is added.
+  the last line's end. Both kinds are drawn as a solid translucent accent band, not a
+  thin outline. Its padding is cancelled by an equal negative margin, so no line
+  or character of code moves when the frame is added.
 - Several ranges per block are fine. Ranges must not nest.
 - To show a literal `«` or `»` inside a `box` fence, double it: `««` and `»»`.
   Markers are read left to right and a doubled character is always the

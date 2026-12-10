@@ -129,12 +129,39 @@ export function insertBoxes(html, text, ranges) {
   return output;
 }
 
+// Marp's highlighter leaves called names and keyword arguments unmarked. Wrap
+// them in extra spans (characters unchanged). Only plain top-level text is
+// touched: strings, comments, and any other highlighted span are left alone.
+const CALL = /\b([A-Za-z_]\w*)(?=\()/g;
+const KWARG = /(?<=^|[\s(,])([A-Za-z_]\w*)(?==(?!=))/g;
+export function addPythonTokens(html) {
+  const parts = html.split(/(<span\b[^>]*>|<\/span>)/);
+  let depth = 0;
+  return parts.map(part => {
+    if (part.startsWith('<span')) { depth++; return part; }
+    if (part === '</span>') { depth--; return part; }
+    if (depth > 0 || !part) return part;
+    return part
+      .replace(KWARG, '<span class="hljs-kwarg">$1</span>')
+      .replace(CALL, '<span class="hljs-call">$1</span>');
+  }).join('');
+}
+
 export function boxPlugin(md) {
   const original = md.renderer.rules.fence;
   md.renderer.rules.fence = (tokens, index, options, env, self) => {
     const token = tokens[index];
     const words = token.info.trim().split(/\s+/).filter(Boolean);
-    if (!words.includes('box')) return original(tokens, index, options, env, self);
+    const isPython = words[0] === 'python' || words[0] === 'py';
+    if (!words.includes('box')) {
+      if (!isPython) return original(tokens, index, options, env, self);
+      const previous = options.highlight;
+      options.highlight = (code, language, attributes) => {
+        const highlighted = previous?.(code, language, attributes);
+        return highlighted ? addPythonTokens(highlighted) : md.utils.escapeHtml(code);
+      };
+      try { return original(tokens, index, options, env, self); } finally { options.highlight = previous; }
+    }
     const line = token.map ? token.map[0] + 1 : '?';
     let parsed;
     try { parsed = parseMarkers(token.content); } catch (error) {
@@ -146,7 +173,7 @@ export function boxPlugin(md) {
     token.content = parsed.text;
     options.highlight = (code, language, attributes) => {
       const highlighted = saved.highlight?.(code, language, attributes) || md.utils.escapeHtml(code);
-      return insertBoxes(highlighted, parsed.text, parsed.ranges);
+      return insertBoxes(isPython ? addPythonTokens(highlighted) : highlighted, parsed.text, parsed.ranges);
     };
     try { return original(tokens, index, options, env, self); } finally {
       token.info = saved.info;

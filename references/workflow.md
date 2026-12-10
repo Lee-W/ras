@@ -195,6 +195,11 @@ never writes the outline. `cfp` also writes in a pitch directory, which needs no
   memory before changing anything, and check every page against them, not only
   the pages the request names. Feedback about one page or one deck usually
   describes a habit that shows up elsewhere.
+- When the speaker points at a page by its number, restate the page's title and
+  confirm it is the page meant before changing anything; the speaker's number can
+  come from an earlier export and differ by a page or two from the current deck.
+  Always confirm before deleting a page or making a large change to one. Report
+  with the title and the number together.
 - A deck is not done when the checks pass. It is done when the
   [audience review](review.md#audience-review) passes.
 - Typographic preferences, such as how numbers are written or where a long title
