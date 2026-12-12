@@ -360,3 +360,12 @@ each confirmed in the retro on 2026-12-10:
 - **When simplifying a page for the audience leaves only what the feature's name or the previous page already says, cut the page and keep the detail in the notes for Q&A;** do not keep a diagram that restates the obvious (「這麼簡單的話 p.56 就沒意義了吧」, 2026-12-10).
 - **The cover page carries no page number; every other page keeps it** (「第一頁不標頁數」, 2026-12-10).
 - **Delete asset files no slide references once their replacement is in place, and drop their rows from `sources.md`;** the build copies the whole `assets/` folder into the shared output (「沒用到就都刪了吧」, 2026-12-10).
+
+## Explicit preferences (2026-12-12)
+
+Stated while finishing the PyCon mini Tokyo 2026 Airflow deck, confirmed in the
+retro on 2026-12-12:
+
+- **The QR code that links to the slides gets a page of its own right after the cover.** The page holds a short title such as `Slides` and one large QR code, with no URL text; do not tuck the QR into a corner of a content page (of a QR placed in the corner of the existing page 2: 「不對投影片要單獨一頁」, 2026-12-11).
+- **When the same day's keynote touches the talk's topic, bring it into the deck with the speaker's own photos from the room, placed just before the section it relates to** (「放進投影片比較有參與感」, 2026-12-12). A page that holds only such a photo carries no title (「p.44 不需要標題」, 2026-12-12).
+- **A question put to the audience on a slide is written the way it is spoken, without a full auxiliary opening such as "Do you".** "Still remember what the keynote just said?" is the accepted form (「加個 do you 太正式」, 2026-12-12).
