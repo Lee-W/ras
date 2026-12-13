@@ -1,3 +1,15 @@
+## v0.19.0 (2026-12-13)
+
+### Feat
+
+- add credited image layouts and clearer Python highlights
+- raise the default minimum text size to 28px
+- warn when an outline page title matches no slide
+
+### Fix
+
+- keep emoji as text so a code block with an emoji passes check
+
 ## v0.18.1 (2026-12-03)
 
 ### Fix
