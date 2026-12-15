@@ -369,3 +369,13 @@ retro on 2026-12-12:
 - **The QR code that links to the slides gets a page of its own right after the cover.** The page holds a short title such as `Slides` and one large QR code, with no URL text; do not tuck the QR into a corner of a content page (of a QR placed in the corner of the existing page 2: 「不對投影片要單獨一頁」, 2026-12-11).
 - **When the same day's keynote touches the talk's topic, bring it into the deck with the speaker's own photos from the room, placed just before the section it relates to** (「放進投影片比較有參與感」, 2026-12-12). A page that holds only such a photo carries no title (「p.44 不需要標題」, 2026-12-12).
 - **A question put to the audience on a slide is written the way it is spoken, without a full auxiliary opening such as "Do you".** "Still remember what the keynote just said?" is the accepted form (「加個 do you 太正式」, 2026-12-12).
+
+## Explicit preferences (2026-12-15)
+
+Stated while applying the fourth review of the TAIONE Airflow PR deck, confirmed
+in the retro on 2026-12-15:
+
+- **A credit to Q7 as photographer links his name to https://lq7.tw/ on every slide that uses his photos;** the link keeps the credit line's own colour with a thin underline (「Q7 都追加連結到 https://lq7.tw/」, 2026-12-15).
+- **The no-final-period rule also covers the translation line under a quote screenshot and any other single sentence shown large on a slide;** commas inside the sentence stay (「P.62 不需要句尾標點符號」, 2026-12-15).
+- **To show a repeated check or a state that changes over time, repeat the same diagram over several pages and change only the state; add pages, not words** — no step labels, captions, or extra text (「延伸幾頁，讓過一會兒再看一次有效」「都不用加字加頁數」, 2026-12-15). On the page where the condition is finally met, drop any label that is no longer true.
+- **When the state shown on one page of a recurring diagram changes, carry the change through the other pages that show the same moment or follow from it,** and tell the speaker which pages were changed and which were left alone (「p.35 也因此會同步」, 2026-12-15).
